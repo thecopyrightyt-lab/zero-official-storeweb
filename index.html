@@ -197,7 +197,51 @@ function renderZeroUser(user){
  const logout=document.getElementById('googleLogoutButton');if(logout)logout.style.display=signedIn?'inline-block':'none';
  const avatar=document.querySelector('.avatar');if(avatar)avatar.setAttribute('aria-label',signedIn?'Open signed-in profile':'Sign in with Google');
 }
-async function initZeroAuth(){
+function formatZeroRupees(value){
+ return '₹'+Number(value||0).toLocaleString('en-IN');
+}
+
+async function loadZeroMembership(user){
+ const setText=(id,value)=>{
+  const el=document.getElementById(id);
+  if(el)el.textContent=value;
+ };
+
+ if(!user){
+  setText('memberStatus','SIGN IN TO VIEW YOUR MEMBERSHIP');
+  setText('memberTier','—');
+  setText('memberPoints','—');
+  setText('memberSpend','—');
+  return;
+ }
+
+ try{
+  const {data,error}=await zeroSupabase
+   .from('memberships')
+   .select('tier,billing_type,status,points,total_spent')
+   .eq('user_id',user.id)
+   .maybeSingle();
+
+  if(error)throw error;
+
+  if(!data){
+   setText('memberStatus','Membership record not found');
+   return;
+  }
+
+  setText('memberStatus','● '+data.status.toUpperCase());
+  setText('memberTier',data.tier);
+  setText('memberPoints',Number(data.points||0)+' PTS');
+  setText('memberSpend',formatZeroRupees(data.total_spent));
+  setText('memberPointsLower',Number(data.points||0));
+  setText('memberSpendLower',formatZeroRupees(data.total_spent));
+  setText('memberControlText','Your '+data.tier+' membership is '+data.status+'.');
+ }catch(err){
+  setText('memberStatus','Could not load membership data');
+  console.error('ZERO Membership:',err);
+ }
+}
+ async function initZeroAuth(){
  if(!window.supabase?.createClient){setAuthMessage('Could not load the secure sign-in library. Refresh and try again.');return;}
  if(ZERO_SUPABASE_URL.includes('PASTE_')||ZERO_SUPABASE_ANON_KEY.includes('PASTE_')){setAuthMessage('Setup needed: add your Supabase Project URL and publishable/anon key in the code.');return;}
  try{zeroSupabase=window.supabase.createClient(ZERO_SUPABASE_URL,ZERO_SUPABASE_ANON_KEY);zeroAuthReady=true;
