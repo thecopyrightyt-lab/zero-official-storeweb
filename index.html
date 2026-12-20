@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Discover game top-ups and digital credits at ZERO Official Store.">
+  <title>ZERO Official Store | Gaming Top-Ups</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#0b1020; --surface:#121b30; --surface-2:#18243c;
+      --line:rgba(174,196,232,.14); --text:#f5f7ff; --muted:#9eabc2;
+      --blue:#5487ff; --cyan:#54d9e8; --gold:#ffd477; --green:#48d6a0;
+      --danger:#ff7d88; --radius:20px;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-width:320px;color:var(--text);line-height:1.5;background:
+      radial-gradient(ellipse at 12% 0%,rgba(57,105,220,.18),transparent 34rem),
+      radial-gradient(ellipse at 90% 20%,rgba(48,191,210,.09),transparent 28rem),var(--bg)}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .site-header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none}
+    .brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px 13px 13px 4px;color:#081322;font-size:23px;font-weight:950;background:linear-gradient(140deg,var(--cyan),var(--blue));box-shadow:0 8px 24px #54d9e833}
+    .brand-name{font-size:17px;font-weight:900;letter-spacing:.13em;line-height:1}
+    .brand-name small{display:block;margin-top:6px;color:var(--muted);font-size:9px;letter-spacing:.25em}
+    .header-actions{display:flex;align-items:center;gap:11px}
+    .wallet{padding:9px 14px;border:1px solid #5487ff66;border-radius:30px;background:#315eaa2b;color:#e5edff;font-weight:750}
+    .wallet strong{color:var(--cyan)}
+    .avatar{width:43px;height:43px;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:white;font-weight:850}
+    main{padding:30px 0}
+    .hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:25px;min-height:270px;padding:clamp(25px,5vw,52px);border:1px solid #7398d633;border-radius:28px;background:linear-gradient(115deg,#203d70,#14233d 62%,#103747);box-shadow:0 20px 55px #0004}
+    .hero:after{content:"✦";position:absolute;z-index:-1;right:8%;top:-55px;color:#54d9e81c;font-size:270px}
+    .eyebrow,.section-kicker{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+    .hero h1{max-width:650px;margin:10px 0;font-size:clamp(34px,5vw,55px);line-height:1.04;letter-spacing:-.045em}
+    .hero p{max-width:560px;margin:0;color:#c4d0e4}
+    .hero-art{justify-self:center;font-size:clamp(80px,11vw,125px);filter:drop-shadow(0 15px 25px #0006)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .primary,.secondary{min-height:44px;padding:10px 17px;border-radius:12px;font-weight:800;transition:.18s}
+    .primary{border:0;background:linear-gradient(110deg,var(--cyan),#9cecf2);color:#071321}
+    .secondary{border:1px solid var(--line);background:#ffffff09;color:var(--text)}
+    .primary:hover,.secondary:hover{transform:translateY(-2px);filter:brightness(1.07)}
+    .quick-links{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0 40px}
+    .quick-link{display:flex;align-items:center;gap:11px;min-height:75px;padding:12px;border:1px solid var(--line);border-radius:16px;background:#121b30d9;color:var(--text);text-align:left;transition:.18s}
+    .quick-link:hover{transform:translateY(-2px);border-color:#54d9e877}
+    .quick-icon{flex:0 0 39px;width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#5487ff25;color:var(--cyan);font-size:19px}
+    .quick-link span:last-child{font-size:13px;font-weight:750}
+    .section{margin:40px 0;scroll-margin-top:95px}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
+    .section-kicker{color:var(--gold)}
+    .section-heading h2{margin:5px 0 0;font-size:clamp(23px,3vw,30px);letter-spacing:-.03em}
+    .section-note{color:var(--muted);font-size:13px}
+    .deal-grid,.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,var(--surface-2),var(--surface));box-shadow:0 10px 30px #0002;transition:.2s}
+    .card:hover{transform:translateY(-4px);border-color:#5487ff66;box-shadow:0 18px 45px #0004}
+    .deal-visual{min-height:116px;display:grid;place-items:center;background:radial-gradient(circle,#4778b855,#101f3600 70%);font-size:48px}
+    .card-content{padding:17px}
+    .tag{display:inline-flex;padding:5px 10px;border:1px solid #ffad4f44;border-radius:30px;background:#ffad4f20;color:#ffe3b7;font-size:11px;font-weight:850}
+    .deal-name{margin:10px 0 0;font-size:20px;font-weight:850}
+    .muted{color:var(--muted)}
+    .price-row{display:flex;align-items:baseline;gap:9px;margin:8px 0 13px}
+    .price{color:var(--gold);font-size:25px;font-weight:900}
+    .old-price{color:#8290a8;font-size:13px;text-decoration:line-through}
+    .offer-note{display:block;margin-bottom:13px;color:var(--muted);font-size:12px}
+    .buy-button{width:100%;min-height:44px;padding:10px 14px;border:0;border-radius:12px;background:linear-gradient(110deg,#3978f7,#345fd5);color:white;font-weight:850;box-shadow:0 8px 20px #3066e633;transition:.18s}
+    .buy-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+    .game-card{position:relative;padding:22px 16px 17px;text-align:center}
+    .game-icon{width:92px;height:92px;display:grid;place-items:center;margin:5px auto 15px;border:1px solid #5995ff88;border-radius:24px;background:radial-gradient(circle at 35% 25%,#34598b,#101a2c 72%);box-shadow:0 0 0 6px #3366be1a;font-size:41px}
+    .game-card h3{min-height:48px;margin:0 0 14px;font-size:16px}
+    .ribbon{position:absolute;top:12px;left:12px;padding:5px 9px;border:1px solid #39d69a44;border-radius:30px;background:#23b77c25;color:#c8ffe8;font-size:10px;font-weight:900}
+    .ribbon.out{border-color:#ff7d8844;background:#ff7d8822;color:#ffd1d4}
+    .buy-button.out{background:#ff7d8824;color:#ffd9dc;box-shadow:none;cursor:not-allowed}
+    .game-card .buy-button{max-width:190px}
+    footer{margin-top:50px;padding:27px 0 32px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:13px}
+    .footer-brand{color:var(--text);font-weight:850;letter-spacing:.12em}
+    .backdrop{position:fixed;inset:0;z-index:30;display:none;background:#02050dbb;backdrop-filter:blur(5px)}
+    .backdrop.open{display:flex}
+    .drawer-backdrop{justify-content:flex-end}
+    .drawer{width:min(410px,90vw);height:100%;overflow:auto;padding:24px;background:#0e1729;border-left:1px solid var(--line);box-shadow:-20px 0 60px #0007}
+    .drawer-top,.profile{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .drawer-top h2{margin:0;font-size:20px}
+    .close{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:white;font-size:22px}
+    .profile{justify-content:flex-start;margin:27px 0}
+    .profile-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#d94b8c,#754cff);font-weight:900}
+    .wide{width:100%;margin:5px 0 18px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 24px;text-align:center}
+    .stats div{padding:13px 5px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+    .stats strong{display:block;font-size:20px}.stats span{color:var(--muted);font-size:11px}
+    .menu-link{width:100%;margin:7px 0;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);text-align:left}
+    .modal-backdrop{align-items:center;justify-content:center;padding:18px}
+    .modal{width:min(430px,100%);padding:23px;border:1px solid #54709b66;border-radius:21px;background:#121d32;box-shadow:0 25px 80px #0008}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .modal h2{margin:0;font-size:22px}
+    .modal p{color:var(--muted)}
+    .field{display:block;margin:13px 0 5px;color:#dce5f5;font-size:13px;font-weight:700}
+    .modal input{width:100%;padding:12px 13px;border:1px solid #405574;border-radius:11px;background:#091326;color:white}
+    .notice{margin:12px 0 0;font-size:12px;color:var(--muted)}
+    .hidden{display:none!important}
+    @media(min-width:850px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:760px){.hero{grid-template-columns:1fr .35fr}.quick-links{grid-template-columns:repeat(3,1fr)}.deal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){
+      .container{width:min(100% - 28px,1160px)}.header-inner{min-height:68px}.brand-mark{width:37px;height:37px}.brand-name{font-size:15px}
+      .wallet{padding:8px 10px;font-size:13px}.avatar{width:39px;height:39px}
+      main{padding-top:19px}.hero{grid-template-columns:1fr;padding:25px 21px;min-height:0}.hero-art{display:none}.hero h1{font-size:37px}
+      .trust-row {gap:8px 14px;font-size:10px}.quick-links{grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 32px}
+      .quick-link{min-height:67px;flex-direction:column;justify-content:center;gap:5px;padding:8px 3px;text-align:center}
+      .quick-icon{width:32px;height:32px;flex-basis:32px;font-size:16px}.quick-link span:last-child{font-size:11px}
+      .section{margin:32px 0}.section-heading{align-items:center}.section-note{display:none}
+      .deal-grid{gap:10px}.card-content{padding:12px}.deal-visual{min-height:86px;font-size:39px}.deal-name{font-size:17px}.price{font-size:21px}
+      .game-grid{gap:10px}.game-card{padding:19px 9px 13px}.game-icon{width:78px;height:78px;font-size:35px}.game-card h3{font-size:14px;min-height:43px}
+      .buy-button{font-size:13px}.ribbon{top:8px;left:8px;font-size:9px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+    /* ZERO premium visual system */
+    :root {
+      --bg:#070b14; --surface:#0e1625; --surface-2:#121e31;
+      --line:rgba(164,190,226,.13); --text:#f4f7fc; --muted:#94a4bb;
+      --blue:#4d83ff; --cyan:#62e5ed; --gold:#f5cf83; --green:#48d6a0;
+      --danger:#ff7d88; --radius:20px;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 8% -8%,rgba(52,105,213,.19),transparent 34rem),
+        radial-gradient(ellipse at 94% 26%,rgba(39,188,202,.08),transparent 29rem),
+        linear-gradient(180deg,#080e1a 0%,#070b14 58%,#090f1b 100%);
+      letter-spacing:.005em;
+    }
+    .store-strip {padding:7px 0;border-bottom:1px solid rgba(157,188,231,.08);background:#080e19;color:#8fa2bd;font-size:9px;font-weight:800;letter-spacing:.19em}
+    .store-strip .container {display:flex;align-items:center;gap:9px}
+    .status-dot {width:6px;height:6px;border-radius:50%;background:#54d6a5;box-shadow:0 0 10px #54d6a5aa}
+    .strip-divider {color:#405575}
+    .site-header {background:rgba(7,11,20,.88);border-bottom-color:rgba(157,188,231,.12)}
+    .header-inner {min-height:80px}
+    .brand-mark {border-radius:14px 14px 14px 5px;box-shadow:0 8px 30px #54d9e82b}
+    .brand-name {letter-spacing:.16em}
+    .wallet {background:linear-gradient(135deg,#172b48,#101d31);border-color:#5c9dff42}
+    .avatar {transition:.2s}
+    .avatar:hover {border-color:var(--cyan);transform:translateY(-1px)}
+    main {padding-top:34px}
+    .hero {
+      min-height:302px;border-radius:30px;
+      border-color:rgba(111,161,229,.22);
+      background:
+        radial-gradient(circle at 84% 45%,rgba(79,208,226,.13),transparent 18rem),
+        linear-gradient(115deg,#182e50 0%,#10213a 56%,#0c2a38 100%);
+      box-shadow:0 26px 70px #0005,inset 0 1px rgba(255,255,255,.045);
+    }
+    .hero:after {right:7%;top:-72px;color:#62e5ed12;font-size:310px}
+    .eyebrow {letter-spacing:.2em}
+    .hero h1 {font-size:clamp(38px,5.4vw,61px);font-weight:850;letter-spacing:-.055em}
+    .hero p {color:#c1ccdc;font-size:15px;line-height:1.75}
+    .primary,.secondary,.buy-button,.quick-link,.card {transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,filter .2s ease}
+    .primary {background:linear-gradient(110deg,#62e5ed,#a6f1ef);box-shadow:0 9px 26px #62e5ed24}
+    .secondary {background:rgba(5,13,25,.25);border-color:#9ab7dc35}
+    .quick-links {gap:13px;margin:24px 0 43px}
+    .quick-link {min-height:82px;padding:14px;border-radius:17px;background:linear-gradient(145deg,#111d30,#0d1625)}
+    .quick-link:hover {transform:translateY(-3px);border-color:#62e5ed77;box-shadow:0 12px 28px #0003}
+    .quick-icon {background:linear-gradient(145deg,#23416a,#152c49);border:1px solid #62e5ed22}
+    .section {margin:44px 0}
+    .section-heading h2 {font-size:clamp(25px,3vw,32px);font-weight:820}
+    .section-kicker {color:var(--cyan)}
+    .card {border-color:rgba(159,186,222,.13);background:linear-gradient(150deg,#142238,#0d1625 80%);box-shadow:0 12px 34px #0002}
+    .card:hover {transform:translateY(-5px);border-color:#62e5ed55;box-shadow:0 20px 48px #0005}
+    .deal-visual {min-height:128px;background:radial-gradient(circle at 50% 55%,#4778b84d,#101f3600 72%)}
+    .card-content {padding:19px}
+    .tag {border-color:#f5cf834d;background:#f5cf8318;color:#f8dfad;letter-spacing:.04em}
+    .price {color:var(--gold)}
+    .buy-button {background:linear-gradient(110deg,#326fe9,#2858c5);box-shadow:0 8px 22px #3066e629}
+    .buy-button:hover:not(:disabled) {transform:translateY(-2px);filter:brightness(1.13);box-shadow:0 12px 27px #3066e644}
+    .game-card {padding:25px 17px 19px}
+    .game-icon {border-radius:27px;background:radial-gradient(circle at 35% 25%,#315887,#101a2c 72%);box-shadow:0 0 0 7px #3366be14,0 12px 24px #0002}
+    .ribbon {letter-spacing:.07em}
+    footer {margin-top:60px;background:linear-gradient(180deg,transparent,#0d162522);line-height:1.9}
+    .footer-brand {letter-spacing:.18em}
+    .drawer {background:linear-gradient(160deg,#111d31,#0b1321)}
+    .modal {background:linear-gradient(145deg,#15243a,#0e1728);border-color:#6d8db955}
+    .modal input {background:#091323;border-color:#405574}
+    .modal input:focus {border-color:var(--cyan);outline:3px solid #62e5ed20}
+    .notice {line-height:1.6}
+    @media(max-width:760px) {
+      .hero {min-height:275px}
+      .quick-links {margin-bottom:36px}
+    }
+    @media(max-width:520px) {
+      main {padding-top:20px}
+      .hero {padding:27px 22px;border-radius:23px}
+      .hero h1 {font-size:39px}
+      .quick-links {gap:8px}
+      .quick-link {min-height:70px}
+      .section {margin:35px 0}
+      .card-content {padding:13px}
+      .game-card {padding:21px 9px 14px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="store-strip" role="note">
+    <div class="container"><span class="status-dot" aria-hidden="true"></span> ZERO STORE <span class="strip-divider">/</span> YOUR NEXT LEVEL STARTS HERE</div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="ZERO Official Store home">
+        <span class="brand-mark">Z</span>
+        <span class="brand-name">ZERO<small>OFFICIAL STORE</small></span>
+      </a>
+      <div class="header-actions">
+        <div class="wallet">Wallet <strong>₹0.00</strong></div>
+        <button class="avatar" type="button" onclick="openDrawer()" aria-label="Open account menu">Z</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">Your gaming destination</div>
+        <h1 id="hero-title">Level up your game.</h1>
+        <p>Get your favourite game credits and digital top-ups in one place. Browse the latest offers from ZERO Official Store.</p>
+        <div class="hero-actions">
+          <button class="primary" type="button" onclick="document.getElementById('popular').scrollIntoView({behavior:'smooth'})">Explore games</button>
+          <button class="secondary" type="button" onclick="showInfo('How it works','Choose a game, select a top-up and enter your player details. Secure checkout will be available after payment integration.')">How it works</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">🎮</div>
+    </section>
+
+    <div class="trust-row" aria-label="Store highlights">
+      <span><b aria-hidden="true">✦</b> Curated game credits</span>
+      <span><b aria-hidden="true">◈</b> Clear package pricing</span>
+      <span><b aria-hidden="true">⌁</b> Player-first support</span>
+    </div>
+    <nav class="quick-links" aria-label="Quick links">
+      <button class="quick-link" type="button" onclick="showInfo('Add coins','Wallet recharge will be available after payment gateway setup.')"><span class="quick-icon">＋</span><span>Add Coins</span></button>
+      <button class="quick-link" type="button" onclick="showInfo('Live orders','Your order updates will appear here after the order system is connected.')"><span class="quick-icon">◉</span><span>Live Orders</span></button>
+      <button class="quick-link" type="button" onclick="showInfo('Follow ZERO','Official social media links can be added here.')"><span class="quick-icon">↗</span><span>Follow Us</span></button>
+      <button class="quick-link" type="button" onclick="showInfo('Ranks & rewards','Customer ranks and rewards can be enabled in a future update.')"><span class="quick-icon">▥</span><span>Ranks</span></button>
+      <button class="quick-link" type="button" onclick="showInfo('Membership','Membership plans and benefits are coming soon.')"><span class="quick-icon">♛</span><span>Membership</span></button>
+    </nav>
+
+    <section class="section" aria-labelledby="deals-title">
+      <div class="section-heading">
+        <div><div class="section-kicker">Special offers</div><h2 id="deals-title">Flash Sales</h2></div>
+        <span class="section-note">Limited-time prices · Official Store</span>
+      </div>
+      <div class="deal-grid">
+        <article class="card">
+          <div class="deal-visual" aria-hidden="true">🎟️ 💎</div>
+          <div class="card-content"><span class="tag">NEW OFFER</span><div class="deal-name">66 UC</div><div class="muted">BGMI</div><div class="price-row"><span class="price">₹73</span><span class="old-price">₹75</span></div><span class="offer-note">Special introductory price</span><button class="buy-button" type="button" onclick="buy('BGMI','66 UC','₹73')">Buy now</button></div>
+        </article>
+        <article class="card">
+          <div class="deal-visual" aria-hidden="true">🎟️ 💎</div>
+          <div class="card-content"><span class="tag">BEST VALUE</span><div class="deal-name">360 UC</div><div class="muted">BGMI</div><div class="price-row"><span class="price">₹369</span><span class="old-price">₹390</span></div><span class="offer-note">Save on your next top-up</span><button class="buy-button" type="button" onclick="buy('BGMI','360 UC','₹369')">Buy now</button></div>
+        </article>
+        <article class="card">
+          <div class="deal-visual" aria-hidden="true">🎟️ 💎</div>
+          <div class="card-content"><span class="tag">POPULAR</span><div class="deal-name">720 UC</div><div class="muted">BGMI</div><div class="price-row"><span class="price">₹699</span><span class="old-price">₹750</span></div><span class="offer-note">More credits, better value</span><button class="buy-button" type="button" onclick="buy('BGMI','720 UC','₹699')">Buy now</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="popular" aria-labelledby="popular-title">
+      <div class="section-heading"><div><div class="section-kicker">Player favourites</div><h2 id="popular-title">Most Popular Games</h2></div><span class="section-note">Choose a game to get started</span></div>
+      <div class="game-grid">
+        <article class="card game-card"><span class="ribbon">POPULAR</span><div class="game-icon">⚔️</div><h3>Mobile Legends</h3><button class="buy-button" onclick="buy('Mobile Legends','Diamond top-up','Choose package')">Top up</button></article>
+        <article class="card game-card"><span class="ribbon">SMALL PACKS</span><div class="game-icon">💎</div><h3>Mobile Legends — Small Packs</h3><button class="buy-button" onclick="buy('MLBB Small Packs','Diamond pack','Choose package')">Top up</button></article>
+        <article class="card game-card"><div class="game-icon">💠</div><h3>Double Diamond (India)</h3><button class="buy-button" onclick="buy('MLBB Double Diamond','Double diamond','Choose package')">Top up</button></article>
+        <article class="card game-card"><span class="ribbon">INDIA</span><div class="game-icon">🎯</div><h3>BGMI</h3><button class="buy-button" onclick="buy('BGMI','UC top-up','Choose package')">Top up</button></article>
+        <article class="card game-card"><span class="ribbon">GLOBAL</span><div class="game-icon">🪖</div><h3>PUBG Mobile (Global)</h3><button class="buy-button" onclick="buy('PUBG Mobile Global','UC top-up','Choose package')">Top up</button></article>
+        <article class="card game-card"><span class="ribbon">NEW</span><div class="game-icon">◩</div><h3>Roblox</h3><button class="buy-button" onclick="buy('Roblox','Robux top-up','Choose package')">Top up</button></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="other-title">
+      <div class="section-heading"><div><div class="section-kicker">Discover more</div><h2 id="other-title">More Games</h2></div></div>
+      <div class="game-grid">
+        <article class="card game-card"><div class="game-icon">👑</div><h3>Honor of Kings</h3><button class="buy-button" onclick="buy('Honor of Kings','Token top-up','Choose package')">Top up</button></article>
+        <article class="card game-card"><span class="ribbon out">UNAVAILABLE</span><div class="game-icon">🌟</div><h3>Genshin Impact</h3><button class="buy-button out" disabled>Out of stock</button></article>
+        <article class="card game-card"><div class="game-icon">🚄</div><h3>Honkai: Star Rail</h3><button class="buy-button" onclick="buy('Honkai Star Rail','Oneiric Shards','Choose package')">Top up</button></article>
+        <article class="card game-card"><span class="ribbon out">UNAVAILABLE</span><div class="game-icon">⚽</div><h3>EA SPORTS FC Mobile</h3><button class="buy-button out" disabled>Out of stock</button></article>
+        <article class="card game-card"><div class="game-icon">🔺</div><h3>Valorant</h3><button class="buy-button" onclick="buy('Valorant','VP top-up','Choose package')">Top up</button></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><div class="footer-brand">ZERO OFFICIAL STORE</div><div>© 2026 ZERO Official Store. All rights reserved.</div><div>Gaming top-ups made simple.</div></div></footer>
+
+  <div class="backdrop drawer-backdrop" id="drawer" onclick="backdropClose(event,'drawer')">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <div class="drawer-top"><h2 id="account-title">My Account</h2><button class="close" type="button" onclick="closeDrawer()" aria-label="Close account menu">×</button></div>
+      <div class="profile"><div class="profile-avatar">Z</div><div><strong>Welcome, gamer!</strong><div class="muted" style="font-size:12px">Sign in to manage your account</div></div></div>
+      <button class="primary wide" type="button" onclick="showInfo('Google sign-in','Google sign-in is a design preview. To activate it, configure Google OAuth and connect a secure authentication backend.')">Continue with Google</button>
+      <div class="stats"><div><strong>₹0</strong><span>Total spent</span></div><div><strong>0</strong><span>Orders</span></div><div><strong>—</strong><span>Rank</span></div></div>
+      <button class="menu-link" onclick="showInfo('My orders','Your orders will appear here after account and order services are connected.')">▤ &nbsp; My orders</button>
+      <button class="menu-link" onclick="showInfo('Purchase history','Your purchase history will appear here after sign-in.')">◷ &nbsp; Purchase history</button>
+      <button class="menu-link" onclick="showInfo('Membership','Membership options are coming soon.')">♙ &nbsp; Membership</button>
+      <button class="menu-link" onclick="showInfo('Customer support','A customer support form can be connected here.')">？ &nbsp; Customer support</button>
+      <button class="menu-link" onclick="closeDrawer();document.getElementById('popular').scrollIntoView({behavior:'smooth'})">⌂ &nbsp; Browse games</button>
+    </aside>
+  </div>
+
+  <div class="backdrop modal-backdrop" id="modal" onclick="backdropClose(event,'modal')">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head"><h2 id="modal-title">Game top-up</h2><button class="close" type="button" onclick="closeModal()" aria-label="Close dialog">×</button></div>
+      <p id="modal-desc"></p>
+      <form id="order-form" onsubmit="submitPreview(event)">
+        <label class="field" for="player-id">Player ID</label>
+        <input id="player-id" name="playerId" autocomplete="off" placeholder="Enter your Player ID" required>
+        <label class="field" for="server-id">Server ID / Zone <span class="muted">(if required)</span></label>
+        <input id="server-id" name="serverId" autocomplete="off" placeholder="Enter Server ID">
+        <button class="buy-button" style="margin-top:17px" type="submit">Continue</button>
+      </form>
+      <p class="notice" id="modal-notice">Preview only. Payments and order submission are not connected.</p>
+    </section>
+  </div>
+
+  <script>
+    let selectedGame = '';
+    let lastFocusedElement = null;
+    const $ = (id) => document.getElementById(id);
+
+    function openDrawer() {
+      lastFocusedElement = document.activeElement;
+      $('drawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      $('drawer').querySelector('.close').focus();
+    }
+    function closeDrawer() {
+      $('drawer').classList.remove('open');
+      document.body.style.overflow = '';
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+    }
+    function buy(game, pack, price) {
+      lastFocusedElement = document.activeElement;
+      selectedGame = game;
+      $('modal-title').textContent = game + ' top-up';
+      $('modal-desc').textContent = pack + ' · ' + price;
+      $('order-form').classList.remove('hidden');
+      $('modal-notice').textContent = 'Preview only. Payments and order submission are not connected.';
+      $('modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      $('player-id').value = '';
+      $('server-id').value = '';
+      $('player-id').focus();
+    }
+    function showInfo(title, message) {
+      if (!$('drawer').classList.contains('open')) lastFocusedElement = document.activeElement;
+      closeDrawer();
+      $('modal-title').textContent = title;
+      $('modal-desc').textContent = message;
+      $('order-form').classList.add('hidden');
+      $('modal-notice').textContent = 'Website preview';
+      $('modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      $('modal').querySelector('.close').focus();
+    }
+    function closeModal() {
+      $('modal').classList.remove('open');
+      document.body.style.overflow = '';
+      $('order-form').classList.remove('hidden');
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+    }
+    function backdropClose(event, id) {
+      if (event.target.id !== id) return;
+      id === 'drawer' ? closeDrawer() : closeModal();
+    }
+    function submitPreview(event) {
+      event.preventDefault();
+      const playerId = $('player-id').value.trim();
+      if (!playerId) return;
+      $('modal-desc').textContent = 'Player ID received for ' + selectedGame + ': ' + playerId;
+      $('order-form').classList.add('hidden');
+      $('modal-notice').textContent = 'Demo only — no order was created and no payment was taken.';
+    }
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') { closeModal(); closeDrawer(); }
+    });
+  </script>
+</body>
+</html>
