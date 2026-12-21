@@ -74,9 +74,14 @@ Deno.serve(async (req: Request) => {
     if (authError || !user) return reply({ error: "Please sign in to use JARVIS.AI" }, 401);
     if (isRateLimited(user.id)) return reply({ error: "Please wait a moment before sending another message." }, 429);
 
-    const contentLength = Number(req.headers.get("content-length") || "0");
-    if (contentLength > 4_096) return reply({ error: "Message is too large" }, 413);
-    const body = await req.json();
+    const rawBody = await req.text();
+    if (rawBody.length > 4_096) return reply({ error: "Message is too large" }, 413);
+    let body: Record<string, unknown>;
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      return reply({ error: "Invalid request body" }, 400);
+    }
     const message = body?.message;
     if (typeof message !== "string" || message.trim().length < 1 || message.trim().length > 500) {
       return reply({ error: "Please send a message between 1 and 500 characters." }, 400);
