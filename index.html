@@ -185,9 +185,10 @@ const ZERO_SUPABASE_URL = 'https://qqnnmoizoptfuhvmgfvw.supabase.co';
 const ZERO_SUPABASE_ANON_KEY = 'sb_publishable_BX3YSAfQNc0Oo2CeVZxg0Q_N9keUFSE';
 let zeroSupabase = null;
 let zeroAuthReady = false;
+let zeroProfileLoadToken = 0;
 function setAuthMessage(message){const el=document.getElementById('authMessage');if(el)el.textContent=message;}
 function renderZeroUser(user){
- const signedIn=!!user;loadZeroMembership(user);loadZeroOrders(user);
+ const signedIn=!!user;const loadToken=++zeroProfileLoadToken;loadZeroMembership(user,loadToken);loadZeroOrders(user,loadToken);
  const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email?.split('@')[0]||'Welcome, gamer!';
  const email=user?.email||'';
  const initial=(name.trim()[0]||'Z').toUpperCase();
@@ -204,7 +205,7 @@ function formatZeroRupees(value){
  return '₹'+Number(value||0).toLocaleString('en-IN');
 }
 
-async function loadZeroMembership(user){
+async function loadZeroMembership(user,loadToken){
  const setText=(id,value)=>{
   const el=document.getElementById(id);
   if(el)el.textContent=value;
@@ -225,6 +226,7 @@ async function loadZeroMembership(user){
    .eq('user_id',user.id)
    .maybeSingle();
 
+  if(loadToken!==zeroProfileLoadToken)return;
   if(error)throw error;
 
   if(!data){
@@ -240,11 +242,12 @@ async function loadZeroMembership(user){
   setText('memberSpendLower',formatZeroRupees(data.total_spent));
   setText('memberControlText','Your '+data.tier+' membership is '+data.status+'.');
  }catch(err){
+  if(loadToken!==zeroProfileLoadToken)return;
   setText('memberStatus','Could not load membership data');
   console.error('ZERO Membership:',err);
  }
 }
- async function loadZeroOrders(user){
+ async function loadZeroOrders(user,loadToken){
   const list=document.getElementById('orderHistoryList');
   if(!list)return;
 
@@ -263,6 +266,7 @@ async function loadZeroMembership(user){
       .order('created_at',{ascending:false})
       .limit(25);
 
+    if(loadToken!==zeroProfileLoadToken)return;
     if(error)throw error;
 
     list.replaceChildren();
@@ -289,6 +293,7 @@ async function loadZeroMembership(user){
       list.appendChild(item);
     });
   }catch(err){
+    if(loadToken!==zeroProfileLoadToken)return;
     console.error('ZERO Orders:',err);
     list.textContent='Could not load orders. Please try again later.';
   }
