@@ -13,7 +13,7 @@ A gaming top-up storefront prototype with three sections: Hot, Store, and Profil
 - ZERO PLUS / VIP: membership concepts only; subscription billing and rewards are not active.
 
 ## Development
-The site is a static `index.html` with `zero-logo.png`. Vercel configuration is in `vercel.json`.
+The site is a static front end: `index.html`, `styles.css`, `auth.js`, `app.js`, and `zero-logo.png`. Vercel response headers and Content Security Policy are configured in `vercel.json`.
 
 The browser uses the Supabase publishable/anon key. Never add a service-role key or payment secret to frontend files or commit private credentials.
 
