@@ -293,6 +293,7 @@ async function loadZeroMembership(user){
     list.textContent='Could not load orders. Please try again later.';
   }
  }
+async function initZeroAuth(){
  if(!window.supabase?.createClient){setAuthMessage('Could not load the secure sign-in library. Refresh and try again.');return;}
  if(ZERO_SUPABASE_URL.includes('PASTE_')||ZERO_SUPABASE_ANON_KEY.includes('PASTE_')){setAuthMessage('Setup needed: add your Supabase Project URL and publishable/anon key in the code.');return;}
  try{zeroSupabase=window.supabase.createClient(ZERO_SUPABASE_URL,ZERO_SUPABASE_ANON_KEY);zeroAuthReady=true;
@@ -352,7 +353,9 @@ async function askZeroAI(message){
  const input=document.getElementById('zeroChatInput');
  const sendButton=document.querySelector('.zero-chat-form button[type="submit"]');
  if(!zeroSupabase){zeroAddMessage('Secure support is still initializing. Please refresh and try again.','bot');return;}
- const {data:{session},error:sessionError}=await zeroSupabase.auth.getSession();
+ let sessionResult;
+ try{sessionResult=await zeroSupabase.auth.getSession();}catch(sessionError){console.error('JARVIS-AI session check:',sessionError);zeroAddMessage('I could not verify your sign-in session. Please refresh the page and sign in again.','bot');return;}
+ const {data:{session},error:sessionError}=sessionResult;
  if(sessionError||!session?.access_token){
   zeroAddMessage('Please sign in with Google from the profile page before using AI Support. This keeps the support endpoint protected.','bot');
   return;
