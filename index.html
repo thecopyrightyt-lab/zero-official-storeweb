@@ -58,7 +58,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
 @media(max-width:760px){.path-steps{grid-template-columns:1fr}}
 
 
-/* Floating ZERO AI Support launcher and panel */
+/* Floating JARVIS-AI launcher and panel */
 .zero-chat-launch{position:fixed;right:18px;bottom:86px;z-index:60;border:1px solid #e3b64f;border-radius:999px;padding:12px 17px;background:linear-gradient(135deg,#f3d17b,#b77b21);color:#17110a;font-weight:900;box-shadow:0 8px 28px #0009;display:flex;align-items:center;gap:9px}
 .zero-chat-panel{position:fixed;right:18px;bottom:145px;z-index:61;width:min(360px,calc(100vw - 28px));background:#12111a;border:1px solid #80602b;border-radius:18px;box-shadow:0 20px 65px #000c;overflow:hidden;display:none}
 .zero-chat-panel.open{display:block}.zero-chat-head{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;background:linear-gradient(110deg,#302313,#17141b);border-bottom:1px solid #594323}.zero-chat-head strong{font:700 15px 'Space Grotesk';color:#f5d58b}.zero-chat-head small{display:block;color:#c7b99e;font-size:10px}.zero-chat-close{background:#ffffff12;border:1px solid #ffffff22;color:white;border-radius:8px;padding:5px 10px}.zero-chat-log{height:260px;overflow:auto;padding:12px;background:#0d0c12}.zero-chat-msg{max-width:88%;padding:9px 11px;border-radius:12px;margin:7px 0;background:#282331;color:#eee8f4;font-size:11px;white-space:pre-wrap}.zero-chat-msg.user{margin-left:auto;background:#d6ff76;color:#151515}.zero-chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;border-top:1px solid #ffffff12}.zero-chat-quick button{border:1px solid #594a36;background:#211b15;color:#f4d89d;border-radius:20px;padding:6px 9px;font-size:10px}.zero-chat-form{display:flex;gap:7px;padding:10px;border-top:1px solid #ffffff12}.zero-chat-form input{min-width:0;flex:1;background:#09090d;border:1px solid #403849;border-radius:9px;padding:10px;color:white}.zero-chat-form button{border:0;border-radius:9px;background:#d6ff76;color:#111;font-weight:900;padding:0 13px}
@@ -165,15 +165,15 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
  <p class="detail-note" id="detailHint">Select a package and enter your player details.</p><h3 style="font:700 15px 'Space Grotesk';margin:16px 0 5px">Select a package · <span id="detailCurrency">—</span></h3><div class="package-list" id="packageList"></div><div id="detailFields"></div><div class="detail-summary"><span>Selected item</span><strong id="selectedPackage">Choose a package</strong></div><p class="detail-note">Demo only: package amounts and prices must be configured and verified before customers can place real orders.</p><div class="detail-actions"><button class="btn secondary" onclick="closeDetails()">BACK TO GAMES</button><button class="btn" onclick="continueDemo()">CONTINUE ↗</button></div></section>
 </div>
 
-<button class="zero-chat-launch" id="zeroChatLaunch" type="button" onclick="toggleZeroChat()" aria-expanded="false" aria-controls="zeroChatPanel">✦ ZERO AI SUPPORT</button>
-<section class="zero-chat-panel" id="zeroChatPanel" aria-label="ZERO customer support chat">
- <div class="zero-chat-head"><div><strong>ZERO Support</strong><small>Instant help · English / Hindi</small></div><button class="zero-chat-close" type="button" onclick="toggleZeroChat(false)" aria-label="Close chat">✕</button></div>
+<button class="zero-chat-launch" id="zeroChatLaunch" type="button" onclick="toggleZeroChat()" aria-expanded="false" aria-controls="zeroChatPanel">✦ JARVIS-AI</button>
+<section class="zero-chat-panel" id="zeroChatPanel" aria-label="JARVIS-AI customer support chat">
+ <div class="zero-chat-head"><div><strong>JARVIS-AI</strong><small>Instant help · English / Hindi</small></div><button class="zero-chat-close" type="button" onclick="toggleZeroChat(false)" aria-label="Close chat">✕</button></div>
  <div class="zero-chat-log" id="zeroChatLog" aria-live="polite"><div class="zero-chat-msg">Hi! Welcome to ZERO. 👋
 I can help with order, payment, top-up and membership questions. Choose a topic below or type your question.
 
 नमस्ते! मैं आपकी मदद कर सकता हूँ।</div></div>
  <div class="zero-chat-quick"><button type="button" onclick="zeroQuick('Order status')">Order status</button><button type="button" onclick="zeroQuick('Payment issue')">Payment issue</button><button type="button" onclick="zeroQuick('Top-up delayed')">Top-up delayed</button><button type="button" onclick="zeroQuick('Membership')">Membership</button></div>
- <form class="zero-chat-form" onsubmit="sendZeroSupport(event)"><input id="zeroChatInput" maxlength="500" placeholder="Ask ZERO Support…" aria-label="Ask ZERO Support"><button type="submit">SEND</button></form>
+ <form class="zero-chat-form" onsubmit="sendZeroSupport(event)"><input id="zeroChatInput" maxlength="500" placeholder="Ask JARVIS-AI…" aria-label="Ask JARVIS-AI"><button type="submit">SEND</button></form>
 </section>
 
 <footer>ZERO OFFICIAL STORE · PLAY WITH PURPOSE.</footer>
@@ -343,7 +343,7 @@ function closeDetails(){document.getElementById('detailBackdrop').classList.remo
 async function continueDemo(){if(!selectedSku){notify('Please select an available package first.');return}const user=(await zeroSupabase.auth.getUser()).data.user;if(!user){notify('Please sign in with Google before creating an order.');return}const inputs=[...document.querySelectorAll('#detailFields input')];const playerDetails={};inputs.forEach(input=>playerDetails[input.dataset.field]=input.value.trim());if(selectedRequiredFields.some(field=>!playerDetails[field])){notify('Please fill in all required player details.');return}if(!crypto.randomUUID){notify('Secure order creation is not supported on this browser.');return}const button=document.querySelector('.detail-actions .btn:last-child');button.disabled=true;button.textContent='CREATING…';try{const {data,error}=await zeroSupabase.functions.invoke('create-order',{body:{sku:selectedSku,idempotency_key:crypto.randomUUID(),player_details:playerDetails}});if(error)throw error;if(data?.error)throw new Error(data.error);if(!data?.order?.id)throw new Error('Order confirmation was not received.');closeDetails();await loadZeroOrders(user);notify('Order created: '+data.order.id+'. Payment is not enabled yet.');}catch(err){console.error('ZERO order creation:',err);notify(err.message||'Could not create the order. Please try again.');}finally{button.disabled=false;button.textContent='CONTINUE ↗';}}
 function setCategory(cat,button){currentCategory=cat;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));button.classList.add('active');filterGames()}
 function filterGames(){let q=document.getElementById('gameSearch').value.toLowerCase();let visible=0;document.querySelectorAll('.game').forEach(card=>{let ok=(currentCategory==='all'||card.dataset.category===currentCategory)&&card.dataset.name.includes(q);card.style.display=ok?'':'none';if(ok)visible++});document.getElementById('noGames').style.display=visible?'none':'block'}
-function sendChat(e){e.preventDefault();const oldInput=document.getElementById('chatInput');const value=oldInput?.value.trim();if(!value)return;oldInput.value='';toggleZeroChat(true);const aiInput=document.getElementById('zeroChatInput');const aiForm=document.querySelector('.zero-chat-form');if(!aiInput||!aiForm){notify('ZERO AI Support is unavailable. Please refresh and try again.');return;}aiInput.value=value;aiForm.requestSubmit();}
+function sendChat(e){e.preventDefault();const oldInput=document.getElementById('chatInput');const value=oldInput?.value.trim();if(!value)return;oldInput.value='';toggleZeroChat(true);const aiInput=document.getElementById('zeroChatInput');const aiForm=document.querySelector('.zero-chat-form');if(!aiInput||!aiForm){notify('JARVIS-AI is unavailable. Please refresh and try again.');return;}aiInput.value=value;aiForm.requestSubmit();}
 
 function toggleZeroChat(force){const panel=document.getElementById('zeroChatPanel');const open=typeof force==='boolean'?force:!panel.classList.contains('open');panel.classList.toggle('open',open);document.getElementById('zeroChatLaunch').setAttribute('aria-expanded',String(open));if(open)setTimeout(()=>document.getElementById('zeroChatInput').focus(),50)}
 function zeroAddMessage(text,who){const log=document.getElementById('zeroChatLog');const node=document.createElement('div');node.className='zero-chat-msg'+(who==='user'?' user':'');node.textContent=text;log.appendChild(node);log.scrollTop=log.scrollHeight}
@@ -362,7 +362,7 @@ async function askZeroAI(message){
  if(input)input.disabled=true;
  const pending=document.createElement('div');
  pending.className='zero-chat-msg';
- pending.textContent='ZERO AI is thinking…';
+ pending.textContent='JARVIS-AI is thinking…';
  const log=document.getElementById('zeroChatLog');
  log.appendChild(pending);log.scrollTop=log.scrollHeight;
  try{
@@ -376,8 +376,8 @@ async function askZeroAI(message){
  }catch(err){
   pending.remove();
   zeroChatHistory.pop();
-  console.error('ZERO AI Support:',err);
-  zeroAddMessage(err?.message||'ZERO AI Support is temporarily unavailable. Please try again.','bot');
+  console.error('JARVIS-AI:',err);
+  zeroAddMessage(err?.message||'JARVIS-AI is temporarily unavailable. Please try again.','bot');
  }finally{
   if(sendButton)sendButton.disabled=false;
   if(input){input.disabled=false;input.focus();}
