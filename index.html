@@ -703,7 +703,7 @@ async function sendChat(e){
   const {error}=await zeroSupabase.from('support_messages').insert({conversation_id:activeSupportConversationId,user_id:user.id,message:value});
   if(error)throw error;
   const bubble=document.createElement('div');bubble.className='bubble me';bubble.textContent=value;document.getElementById('chat').append(bubble);field.value='';
-  const saved=document.createElement('div');saved.className='bubble';saved.textContent='Saved securely to your support history. Staff replies are not connected in this preview yet.';document.getElementById('chat').append(saved);
+  const saved=document.createElement('div');saved.className='bubble';saved.textContent='Your message is saved securely. The support team can reply in this conversation; reopen Customer Support to check for updates.';document.getElementById('chat').append(saved);
  }catch(err){console.error('Naga support message:',err);notify('Could not save your message. Please try again.');}
  finally{if(button){button.disabled=false;button.textContent='SEND';}}
 }
