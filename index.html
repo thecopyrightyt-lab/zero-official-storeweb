@@ -335,6 +335,7 @@ function renderGameProfileFields(values={}){
 }
 function resetGameProfileForm(){
  editingGameProfile=null;
+ document.getElementById('gameProfileGame').disabled=false;
  document.getElementById('gameProfileFormTitle').textContent='Add a game profile';
  document.getElementById('saveGameProfileButton').textContent='SAVE PROFILE';
  document.getElementById('gameProfileNickname').value='';
