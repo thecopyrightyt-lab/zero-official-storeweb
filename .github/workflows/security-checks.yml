@@ -1,0 +1,49 @@
+name: ZERO security and syntax checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "jarvis/**"]
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Check JavaScript syntax
+        run: |
+          node --check auth.js
+          node --check app.js
+      - name: Check JARVIS.AI Edge Function
+        run: deno check supabase/functions/jarvis-ai/index.ts
+      - name: Check HTML and security policy
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+          const headers = config.headers.flatMap(rule => rule.headers || []);
+          const csp = headers.find(h => h.key.toLowerCase() === 'content-security-policy')?.value || '';
+          const scriptPolicy = csp.split(';').find(part => part.trim().startsWith('script-src')) || '';
+          const failures = [];
+          if (/<script\b(?![^>]*\bsrc=)[^>]*>[\s\S]*?\S[\s\S]*?<\/script>/i.test(html)) failures.push('Inline script remains in index.html');
+          if (/\son(?:click|submit|input|change|keydown|keyup)\s*=/i.test(html)) failures.push('Inline event handler remains in index.html');
+          if (/\sstyle\s*=/i.test(html)) failures.push('Inline style attribute remains in index.html');
+          for (const asset of ['styles.css', 'auth.js', 'app.js']) {
+            if (!fs.existsSync(asset)) failures.push('Missing asset: ' + asset);
+          }
+          if (!scriptPolicy.includes("'self'") || scriptPolicy.includes("'unsafe-inline'")) failures.push('CSP script-src is not strict');
+          if (!csp.includes("style-src-attr 'none'") || !csp.includes("object-src 'none'") || !csp.includes("frame-ancestors 'none'")) failures.push('CSP hardening directives missing');
+          if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
+          console.log('HTML assets and CSP checks passed.');
+          NODE
