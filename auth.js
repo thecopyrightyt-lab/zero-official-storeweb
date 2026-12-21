@@ -15,8 +15,8 @@ function renderZeroUser(user){
  const initialEl=document.getElementById('profileInitial');if(initialEl)initialEl.textContent=initial;
  const displayEl=document.getElementById('profileDisplayName');if(displayEl)displayEl.value=signedIn?name:'Guest Player';
  const emailEl=document.getElementById('profileEmail');if(emailEl)emailEl.value=email;
- const login=document.getElementById('googleLoginButton');if(login)login.style.display=signedIn?'none':'inline-block';
- const logout=document.getElementById('googleLogoutButton');if(logout)logout.style.display=signedIn?'inline-block':'none';
+ const login=document.getElementById('googleLoginButton');if(login)login.classList.toggle('hidden',signedIn);
+ const logout=document.getElementById('googleLogoutButton');if(logout)logout.classList.toggle('hidden',!signedIn);
  const avatar=document.querySelector('.avatar');if(avatar)avatar.setAttribute('aria-label',signedIn?'Open signed-in profile':'Sign in with Google');
 }
 function formatZeroRupees(value){
@@ -144,6 +144,6 @@ async function googleSignIn(){
   catch(err){console.error('ZERO Google sign-in:',err);setAuthMessage('Google sign-in could not be started. Please try again.');}
 }
 async function googleSignOut(){if(!zeroSupabase)return;try{const {error}=await zeroSupabase.auth.signOut();if(error)throw error;renderZeroUser(null);setAuthMessage('You have signed out.');}catch(err){console.error('ZERO Google sign-out:',err);setAuthMessage('Could not sign out. Please try again.');}}
-function handleProfileClick(){go('me');if(!document.getElementById('googleLogoutButton')||document.getElementById('googleLogoutButton').style.display==='none'){setTimeout(()=>{const b=document.getElementById('googleLoginButton');if(b)b.focus();},100);}}
+function handleProfileClick(){go('me');if(!document.getElementById('googleLogoutButton')||document.getElementById('googleLogoutButton').classList.contains('hidden')){setTimeout(()=>{const b=document.getElementById('googleLoginButton');if(b)b.focus();},100);}}
 window.googleSignIn=googleSignIn;window.googleSignOut=googleSignOut;window.handleProfileClick=handleProfileClick;
 document.addEventListener('DOMContentLoaded',initZeroAuth);
