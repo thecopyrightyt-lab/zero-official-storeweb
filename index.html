@@ -42,6 +42,9 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
 @media(max-width:760px){.membership-grid{grid-template-columns:1fr}.member-stats,.security-grid,.membership-lower{grid-template-columns:1fr}.member-hero:after{right:-5px;font-size:110px}}
 
 
+.loyalty-history-panel{margin-top:15px}.loyalty-history-list{display:grid;gap:0;margin:12px 0}.loyalty-history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #ffffff12}.loyalty-history-item:last-child{border-bottom:0}.loyalty-history-item strong{display:block;font-size:12px}.loyalty-history-item small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.loyalty-history-points{font:700 14px 'Space Grotesk';white-space:nowrap;color:var(--lime)}.loyalty-history-points.negative{color:#ffb5b5}
+@media(max-width:760px){.loyalty-history-item{align-items:flex-start}.loyalty-history-points{font-size:13px}}
+
 /* Membership journey controls */
 .membership-path{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px;margin-top:15px}
 .membership-path-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -161,6 +164,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
    <section class="panel"><h3>Earn through loyalty</h3><p class="muted">Earn 1 point per ₹100 on eligible completed orders. Tier-upgrade thresholds and reward redemption rules are not active yet.</p><div class="member-stats" style="grid-template-columns:1fr 1fr"><div class="member-stat"><small>POINTS BALANCE</small><strong id="memberPointsLower">0</strong></div><div class="member-stat"><small>SPEND PROGRESS</small><strong id="memberSpendLower">₹0</strong></div></div><div class="loyalty-track"><span></span></div><small class="muted">Points are recorded securely after eligible order completion; tier progress will appear once upgrade thresholds are published.</small></section>
    <section class="panel"><h3>Membership controls</h3><p id="memberControlText" class="muted">Loading your membership details...</p><div id="memberSecurityNote" class="security-note">Your membership information is securely linked to your account.</div><button class="small-btn" type="button" onclick="notify('Membership management will be enabled after secure account and billing setup.')">MANAGE MEMBERSHIP</button></section>
   </div>
+  <section class="panel loyalty-history-panel"><div class="section-head" style="margin:0"><div><h2>Recent loyalty activity</h2><p>Your latest points earned or adjusted by ZERO.</p></div><span class="tier-label">ACCOUNT HISTORY</span></div><div id="loyaltyHistoryList" class="loyalty-history-list" aria-live="polite">Sign in to view your loyalty activity.</div><small class="muted">Only entries linked to your signed-in account are shown. Points cannot be edited from this page.</small></section>
   <div class="section-head"><div><h2>Built with trust</h2><p>Membership features will follow the same security standards as checkout.</p></div></div>
   <div class="security-grid">
    <div class="security-card"><div class="security-icon">⌑</div><strong>Secure account</strong><small>Protected sign-in and account-level membership access.</small></div>
@@ -205,7 +209,7 @@ let zeroSupabase = null;
 let zeroAuthReady = false;
 function setAuthMessage(message){const el=document.getElementById('authMessage');if(el)el.textContent=message;}
 function renderZeroUser(user){
- const signedIn=!!user;loadZeroMembership(user);loadZeroOrders(user);loadZeroGameProfiles(user);
+ const signedIn=!!user;loadZeroMembership(user);loadZeroLoyaltyHistory(user);loadZeroOrders(user);loadZeroGameProfiles(user);
  const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email?.split('@')[0]||'Welcome, gamer!';
  const email=user?.email||'';
  const initial=(name.trim()[0]||'Z').toUpperCase();
@@ -220,6 +224,34 @@ function renderZeroUser(user){
 }
 function formatZeroRupees(value){
  return '₹'+Number(value||0).toLocaleString('en-IN');
+}
+
+async function loadZeroLoyaltyHistory(user){
+ const list=document.getElementById('loyaltyHistoryList');
+ if(!list)return;
+ if(!user){list.textContent='Sign in to view your loyalty activity.';return;}
+ list.textContent='Loading your loyalty activity...';
+ try{
+  const {data,error}=await zeroSupabase.from('loyalty_ledger')
+   .select('points,reason,entry_type,created_at')
+   .eq('user_id',user.id)
+   .order('created_at',{ascending:false})
+   .limit(10);
+  if(error)throw error;
+  list.replaceChildren();
+  if(!data||data.length===0){list.textContent='No loyalty activity yet. Points will appear after an eligible order is completed.';return;}
+  data.forEach(entry=>{
+   const item=document.createElement('div');item.className='loyalty-history-item';
+   const detail=document.createElement('div');
+   const title=document.createElement('strong');title.textContent=entry.reason||'Loyalty adjustment';
+   const date=document.createElement('small');date.textContent=new Date(entry.created_at).toLocaleString('en-IN');
+   detail.append(title,date);
+   const points=document.createElement('span');const amount=Number(entry.points||0);
+   points.className='loyalty-history-points'+(amount<0?' negative':'');
+   points.textContent=(amount>0?'+':'')+amount+' PTS';
+   item.append(detail,points);list.append(item);
+  });
+ }catch(err){console.error('ZERO loyalty history:',err);list.textContent='Could not load loyalty activity right now.';}
 }
 
 async function loadZeroMembership(user){
