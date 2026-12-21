@@ -281,18 +281,28 @@ async function loadZeroMembership(user,loadToken){
 
     data.forEach(order=>{
       const item=document.createElement('div');
-      item.className='order-item';
+      item.className='order';
 
+      const info=document.createElement('div');
       const title=document.createElement('strong');
-      title.textContent=order.game+' — '+order.package_name;
+      title.textContent=String(order.game||'Game')+' — '+String(order.package_name||'Package');
 
-      const details=document.createElement('p');
-      details.textContent=formatZeroRupees(order.amount)+' · '+order.status.toUpperCase();
+      const reference=document.createElement('small');
+      reference.textContent='Order #'+String(order.id||'').slice(0,8).toUpperCase();
 
       const date=document.createElement('small');
-      date.textContent=new Date(order.created_at).toLocaleString('en-IN');
+      const parsedDate=new Date(order.created_at);
+      date.textContent=Number.isNaN(parsedDate.getTime())?'Date unavailable':parsedDate.toLocaleString('en-IN');
 
-      item.append(title,details,date);
+      info.append(title,reference,date);
+      const details=document.createElement('div');
+      const amount=document.createElement('strong');
+      amount.textContent=formatZeroRupees(order.amount);
+      const status=document.createElement('small');
+      status.className='pending';
+      status.textContent=String(order.status||'pending').toUpperCase();
+      details.append(amount,status);
+      item.append(info,details);
       list.appendChild(item);
     });
   }catch(err){
