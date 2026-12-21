@@ -711,6 +711,7 @@ async function sendChat(e){
 function toggleZeroChat(force){const panel=document.getElementById('zeroChatPanel');const open=typeof force==='boolean'?force:!panel.classList.contains('open');panel.classList.toggle('open',open);document.getElementById('zeroChatLaunch').setAttribute('aria-expanded',String(open));if(open)setTimeout(()=>document.getElementById('zeroChatInput').focus(),50)}
 function zeroAddMessage(text,who){const log=document.getElementById('zeroChatLog');const node=document.createElement('div');node.className='zero-chat-msg'+(who==='user'?' user':'');node.textContent=text;log.appendChild(node);log.scrollTop=log.scrollHeight}
 let zeroChatHistory=[];
+let zeroChatHistoryUserId=null;
 async function askZeroAI(message){
  const input=document.getElementById('zeroChatInput');
  const sendButton=document.querySelector('.zero-chat-form button[type="submit"]');
@@ -721,6 +722,14 @@ async function askZeroAI(message){
  if(sessionError||!session?.access_token){
   zeroAddMessage('Please sign in with Google from the profile page before using AI Support. This keeps the support endpoint protected.','bot');
   return;
+ }
+ if(zeroChatHistoryUserId!==session.user.id){
+  zeroChatHistory=[];
+  zeroChatHistoryUserId=session.user.id;
+  const historyLog=document.getElementById('zeroChatLog');
+  if(historyLog)historyLog.innerHTML='';
+  zeroAddMessage('Hi! Welcome to Naga Gaming Top-up. 👋 I am JARVIS-AI. How can I help you today?','bot');
+  zeroAddMessage(message,'user');
  }
  zeroChatHistory.push({role:'user',content:message});
  if(sendButton)sendButton.disabled=true;
