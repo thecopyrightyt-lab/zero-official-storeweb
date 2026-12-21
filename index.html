@@ -141,7 +141,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
   </section>
   <div class="membership-lower">
    <section class="panel"><h3>Earn through loyalty</h3><p class="muted">Your eligible purchases can contribute to loyalty progress. Final points and upgrade thresholds will be configured by ZERO.</p><div class="member-stats" style="grid-template-columns:1fr 1fr"><div class="member-stat"><small>POINTS BALANCE</small><strong id="memberPointsLower">0</strong></div><div class="member-stat"><small>SPEND PROGRESS</small><strong id="memberSpendLower">₹0</strong></div></div><div class="loyalty-track"><span></span></div><small class="muted">Your next tier progress will appear after the loyalty rules are activated.</small></section>
-   <section class="panel"><h3>Membership controls</h3><p class="muted"><p id="memberControlText" class="muted">Loading your membership details...</p><div class="security-note"><div id="memberSecurityNote" class="security-note">Your membership information is securely linked to your account.</div><button class="small-btn" type="button" onclick="notify('Membership management will be enabled after secure account and billing setup.')">MANAGE MEMBERSHIP</button></section>
+   <section class="panel"><h3>Membership controls</h3><p id="memberControlText" class="muted">Loading your membership details...</p><div id="memberSecurityNote" class="security-note">Your membership information is securely linked to your account.</div><button class="small-btn" type="button" onclick="notify('Membership management will be enabled after secure account and billing setup.')">MANAGE MEMBERSHIP</button></section>
   </div>
   <div class="section-head"><div><h2>Built with trust</h2><p>Membership features will follow the same security standards as checkout.</p></div></div>
   <div class="security-grid">
@@ -228,7 +228,14 @@ async function loadZeroMembership(user){
   if(error)throw error;
 
   if(!data){
-   setText('memberStatus','Membership record not found');
+   // A missing row is a preview state, not proof of an activated membership.
+   setText('memberStatus','FREE PREVIEW · NOT ACTIVATED');
+   setText('memberTier','FREE');
+   setText('memberPoints','0 PTS');
+   setText('memberSpend',formatZeroRupees(0));
+   setText('memberPointsLower','0');
+   setText('memberSpendLower',formatZeroRupees(0));
+   setText('memberControlText','You are viewing the ZERO FREE preview. Membership activation and loyalty tracking are not live yet.');
    return;
   }
 
