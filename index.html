@@ -738,6 +738,34 @@ async function askZeroAI(message){
   if(typeof data?.reply!=='string'||!data.reply)throw new Error('No reply was received. Please try again.');
   zeroChatHistory.push({role:'assistant',content:data.reply});
   zeroAddMessage(data.reply,'bot');
+  if(data.needs_human===true){
+   try{
+    const {data:{user},error:userError}=await zeroSupabase.auth.getUser();
+    if(userError||!user)throw userError||new Error('Sign-in required');
+    let conversationId=null;
+    const {data:existing,error:findError}=await zeroSupabase.from('support_conversations')
+     .select('id').eq('user_id',user.id).eq('status','open')
+     .order('created_at',{ascending:false}).limit(1).maybeSingle();
+    if(findError)throw findError;
+    if(existing)conversationId=existing.id;
+    else{
+     const {data:created,error:createError}=await zeroSupabase.from('support_conversations')
+      .insert({user_id:user.id,subject:'JARVIS-AI requested human support: '+message.slice(0,55)})
+      .select('id').single();
+     if(createError)throw createError;
+     conversationId=created.id;
+    }
+    const {error:saveError}=await zeroSupabase.from('support_messages').insert([
+     {conversation_id:conversationId,user_id:user.id,message:'[Customer asked JARVIS-AI for human support] '+message.slice(0,800)},
+     {conversation_id:conversationId,user_id:user.id,message:'[JARVIS-AI response] '+data.reply.slice(0,3000)}
+    ]);
+    if(saveError)throw saveError;
+    zeroAddMessage('I have added this request to your Customer Support conversation. Our team can review it in the admin dashboard.','bot');
+   }catch(escalationError){
+    console.error('JARVIS human escalation:',escalationError);
+    zeroAddMessage('I could not forward this to the team automatically. Please open Me → Customer Support and send your message there.','bot');
+   }
+  }
  }catch(err){
   pending.remove();
   zeroChatHistory.pop();
