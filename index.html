@@ -187,7 +187,7 @@ let zeroSupabase = null;
 let zeroAuthReady = false;
 function setAuthMessage(message){const el=document.getElementById('authMessage');if(el)el.textContent=message;}
 function renderZeroUser(user){
- const signedIn=!!user;loadZeroMembership(user);
+ const signedIn=!!user;loadZeroMembership(user);loadZeroOrders(user);
  const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email?.split('@')[0]||'Welcome, gamer!';
  const email=user?.email||'';
  const initial=(name.trim()[0]||'Z').toUpperCase();
