@@ -1,16 +1,19 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const ORIGIN = "https://zero-official-storeweb.vercel.app";
-const corsHeaders = {
-  "Access-Control-Allow-Origin": ORIGIN,
+const ALLOWED_ORIGINS = new Set([
+  "https://zero-official-storeweb.vercel.app",
+  "https://zero-official-storeweb-git-jarvis-security-aud-91d65b-zero-c44e.vercel.app",
+]);
+const corsHeaders = (origin: string) => ({
+  "Access-Control-Allow-Origin": origin,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin",
   "Content-Type": "application/json",
-};
+});
 
-function reply(body: Record<string, unknown>, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: corsHeaders });
+function reply(body: Record<string, unknown>, origin: string, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: corsHeaders(origin) });
 }
 
 // Best-effort per-isolate throttling. A persistent project-wide quota is still
@@ -48,12 +51,10 @@ function extractText(payload: Record<string, unknown>): string {
 }
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") {
-    if (req.headers.get("origin") !== ORIGIN) return new Response("Origin not allowed", { status: 403 });
-    return new Response("ok", { headers: corsHeaders });
-  }
-  if (req.method !== "POST") return reply({ error: "Method not allowed" }, 405);
-  if (req.headers.get("origin") !== ORIGIN) return reply({ error: "Origin not allowed" }, 403);
+  const origin = req.headers.get("origin") || "";
+  if (!ALLOWED_ORIGINS.has(origin)) return new Response("Origin not allowed", { status: 403 });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(origin) });
+  if (req.method !== "POST") return reply({ error: "Method not allowed" }, origin, 405);
 
   try {
     const openAiKey = Deno.env.get("OPENAI_API_KEY");
@@ -61,30 +62,30 @@ Deno.serve(async (req: Request) => {
     const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
     if (!openAiKey || !supabaseUrl || !anonKey) {
       console.error("JARVIS.AI configuration is incomplete");
-      return reply({ error: "Support is not configured" }, 503);
+      return reply({ error: "Support is not configured" }, origin, 503);
     }
 
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader) return reply({ error: "Authentication required" }, 401);
+    if (!authHeader) return reply({ error: "Authentication required" }, origin, 401);
     const authClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: authHeader } },
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { data: { user }, error: authError } = await authClient.auth.getUser();
-    if (authError || !user) return reply({ error: "Please sign in to use JARVIS.AI" }, 401);
-    if (isRateLimited(user.id)) return reply({ error: "Please wait a moment before sending another message." }, 429);
+    if (authError || !user) return reply({ error: "Please sign in to use JARVIS.AI" }, origin, 401);
+    if (isRateLimited(user.id)) return reply({ error: "Please wait a moment before sending another message." }, origin, 429);
 
     const rawBody = await req.text();
-    if (rawBody.length > 4_096) return reply({ error: "Message is too large" }, 413);
+    if (rawBody.length > 4_096) return reply({ error: "Message is too large" }, origin, 413);
     let body: Record<string, unknown>;
     try {
       body = JSON.parse(rawBody);
     } catch {
-      return reply({ error: "Invalid request body" }, 400);
+      return reply({ error: "Invalid request body" }, origin, 400);
     }
     const message = body?.message;
     if (typeof message !== "string" || message.trim().length < 1 || message.trim().length > 500) {
-      return reply({ error: "Please send a message between 1 and 500 characters." }, 400);
+      return reply({ error: "Please send a message between 1 and 500 characters." }, origin, 400);
     }
 
     const controller = new AbortController();
@@ -121,17 +122,17 @@ Deno.serve(async (req: Request) => {
 
     if (!upstream.ok) {
       console.error("OpenAI Responses API returned status", upstream.status);
-      return reply({ error: "JARVIS.AI is temporarily unavailable" }, 502);
+      return reply({ error: "JARVIS.AI is temporarily unavailable" }, origin, 502);
     }
     const result = await upstream.json();
     const text = extractText(result);
     if (!text) {
       console.error("JARVIS.AI response contained no text");
-      return reply({ error: "JARVIS.AI could not prepare a reply" }, 502);
+      return reply({ error: "JARVIS.AI could not prepare a reply" }, origin, 502);
     }
-    return reply({ reply: text });
+    return reply({ reply: text }, origin);
   } catch (error) {
     console.error("JARVIS.AI request failed", error instanceof Error ? error.name : "UnknownError");
-    return reply({ error: "JARVIS.AI is temporarily unavailable" }, 500);
+    return reply({ error: "JARVIS.AI is temporarily unavailable" }, origin, 500);
   }
 });
