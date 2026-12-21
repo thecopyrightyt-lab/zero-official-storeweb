@@ -32,11 +32,12 @@ jobs:
           const failures = [];
           if (/<script\b(?![^>]*\bsrc=)[^>]*>[\s\S]*?\S[\s\S]*?<\/script>/i.test(html)) failures.push('Inline script remains in index.html');
           if (/\son(?:click|submit|input|change|keydown|keyup)\s*=/i.test(html)) failures.push('Inline event handler remains in index.html');
+          if (/\sstyle\s*=/i.test(html)) failures.push('Inline style attribute remains in index.html');
           for (const asset of ['styles.css', 'auth.js', 'app.js']) {
             if (!fs.existsSync(asset)) failures.push('Missing asset: ' + asset);
           }
           if (!scriptPolicy.includes("'self'") || scriptPolicy.includes("'unsafe-inline'")) failures.push('CSP script-src is not strict');
-          if (!csp.includes("object-src 'none'") || !csp.includes("frame-ancestors 'none'")) failures.push('CSP hardening directives missing');
+          if (!csp.includes("style-src-attr 'none'") || !csp.includes("object-src 'none'") || !csp.includes("frame-ancestors 'none'")) failures.push('CSP hardening directives missing');
           if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
           console.log('HTML assets and CSP checks passed.');
           NODE
