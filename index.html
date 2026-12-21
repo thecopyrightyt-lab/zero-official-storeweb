@@ -330,20 +330,17 @@ const GAME_ART={
  'Roblox':['#262a31','#ffffff','R','ROBLOX']
 };
 function gameArtwork(game){
- const a=GAME_ART[game]||['#292333','#d6ff76','Z','ZERO'];
- const motifs={
-  'BGMI':'<path d="M112 116Q112 62 160 53Q208 62 208 116L196 140H124Z" fill="none" stroke="ACCENT" stroke-width="9" stroke-linejoin="round"/><path d="M128 112H192M139 140L126 158M181 140L194 158" stroke="ACCENT" stroke-width="8" stroke-linecap="round"/><path d="M160 77V103" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
-  'Free Fire':'<path d="M165 48Q183 83 160 98Q198 88 207 123Q217 166 160 169Q105 168 115 126Q120 103 144 88Q138 119 154 125Q177 101 165 48Z" fill="ACCENT"/><path d="M160 112Q179 133 160 151Q140 145 151 127Z" fill="#fff" opacity=".9"/>',
-  'Mobile Legends':'<path d="M111 69L153 110L125 153L101 136L135 110L101 84Z M209 69L167 110L195 153L219 136L185 110L219 84Z" fill="none" stroke="ACCENT" stroke-width="10" stroke-linejoin="round"/><path d="M160 70L174 110L160 151L146 110Z" fill="ACCENT"/>',
-  'Genshin Impact':'<path d="M160 49L174 94L220 110L174 126L160 171L146 126L100 110L146 94Z" fill="none" stroke="ACCENT" stroke-width="7" stroke-linejoin="round"/><circle cx="160" cy="110" r="16" fill="ACCENT"/><path d="M111 66L126 81M209 66L194 81M111 154L126 139M209 154L194 139" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
-  'Honkai: Star Rail':'<circle cx="160" cy="108" r="52" fill="none" stroke="ACCENT" stroke-width="7"/><ellipse cx="160" cy="108" rx="91" ry="27" transform="rotate(-28 160 108)" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="5"/><path d="M160 45L171 92L218 108L171 124L160 171L149 124L102 108L149 92Z" fill="ACCENT"/>',
-  'Valorant':'<path d="M104 66H151L160 91L169 66H216L160 169Z" fill="none" stroke="ACCENT" stroke-width="12" stroke-linejoin="miter"/><path d="M136 109L160 151L184 109" fill="none" stroke="#fff" stroke-width="7"/>',
-  'Call of Duty Mobile':'<circle cx="160" cy="108" r="58" fill="none" stroke="ACCENT" stroke-width="8"/><circle cx="160" cy="108" r="26" fill="none" stroke="#fff" stroke-width="6"/><path d="M160 34V72M160 144V182M86 108H124M196 108H234" stroke="ACCENT" stroke-width="9" stroke-linecap="round"/><path d="M143 108L155 120L179 91" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
-  'Roblox':'<path d="M117 57L216 79L194 177L95 155Z" fill="none" stroke="ACCENT" stroke-width="12"/><path d="M143 100L169 106L163 132L137 126Z" fill="ACCENT"/>'
+ const officialArt={
+  'BGMI':'https://cdn3.emoji.gg/emojis/4321-bgmi.png',
+  'Free Fire':'https://cdn.mobygames.com/covers/9693864-garena-free-fire-iphone-front-cover.jpg',
+  'Mobile Legends':'https://is4-ssl.mzstatic.com/image/thumb/Purple126/v4/47/80/c3/4780c384-2b37-f9be-8a36-5831e40f0194/AppIcon-1x_U007emarketing-0-6-0-85-220.png/1200x630wa.png',
+  'Genshin Impact':'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/a4/6f/58a46f7f-3244-effe-1f45-d07360d5cd6c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1200x630wa.png',
+  'Honkai: Star Rail':'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5a/e4/44/5ae44482-418b-a97c-2e2d-8257d8e95819/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/1200x630wa.png',
+  'Valorant':'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c5/89/b4/c589b472-7bae-b50d-2ed6-e45fce6db52b/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/1200x630wa.png',
+  'Call of Duty Mobile':'https://is2-ssl.mzstatic.com/image/thumb/Purple126/v4/19/d8/d4/19d8d44e-4d26-a451-aa47-601197507346/AppIcon-1x_U007emarketing-0-9-0-85-220.png/1200x630wa.png',
+  'Roblox':'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e6/08/99/e60899df-496a-5334-f2ee-fe17c1c6155a/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1200x630wa.png'
  };
- const art=(motifs[game]||'<text x="160" y="130" text-anchor="middle" font-size="80" font-weight="900" fill="ACCENT">Z</text>').replaceAll('ACCENT',a[1]);
- const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="'+a[0]+'"/><stop offset="1" stop-color="#09090d"/></linearGradient><radialGradient id="r"><stop stop-color="'+a[1]+'" stop-opacity=".58"/><stop offset="1" stop-color="'+a[1]+'" stop-opacity="0"/></radialGradient></defs><rect width="320" height="220" rx="22" fill="url(#g)"/><circle cx="260" cy="25" r="150" fill="url(#r)"/><path d="M-20 190L145 25 340 210M20 230L190 40" stroke="'+a[1]+'" stroke-opacity=".18" stroke-width="3" fill="none"/><circle cx="160" cy="108" r="77" fill="#08080d" fill-opacity=".34" stroke="'+a[1]+'" stroke-opacity=".34" stroke-width="2"/>'+art+'<text x="160" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="2.5" fill="#fff">'+a[3]+'</text></svg>';
- return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+ return officialArt[game]||'';
 }
 function enhanceGameArtwork(){
  const names={'BGMI':'BGMI','FREE FIRE':'Free Fire','MLBB':'Mobile Legends','GENSHIN':'Genshin Impact','HSR':'Honkai: Star Rail','VAL':'Valorant','CODM':'Call of Duty Mobile','RBLX':'Roblox'};
