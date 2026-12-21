@@ -36,7 +36,7 @@ main{padding:26px 0 110px}.page{display:none;animation:turn .38s ease both}.page
 .unverified-note{display:inline-block;color:#f2d18a;border:1px solid #66543b;background:#302719;padding:3px 7px;border-radius:20px;font-size:9px;font-weight:800;margin-top:5px}
 .order-item strong{display:block;font-size:12px}.order-item p{margin:4px 0;color:#c9c4d4;font-size:11px}.order-item small{color:var(--muted);font-size:10px}.order strong{font-size:12px}.order small{display:block;color:var(--muted);font-size:10px}.pending{color:#f5cf72;font-size:10px}.empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #3a3546;border-radius:12px}
 .chatbox{height:245px;overflow:auto;background:#0e0e14;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.bubble{max-width:85%;padding:9px 11px;border-radius:12px;background:#24202e;color:#e5dff0;font-size:11px;margin:7px 0}.bubble.me{margin-left:auto;background:#d6ff76;color:#171717}.chat-form{display:flex;gap:7px}.chat-form input{flex:1;min-width:0;background:#0e0e14;border:1px solid var(--line);border-radius:9px;padding:10px;color:white}
-.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#111018f2;backdrop-filter:blur(18px);border-top:1px solid #ffffff1b;padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.nav-btn{border:0;background:transparent;color:#8e899e;border-radius:12px;padding:7px 5px;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}.nav-btn .ico{font-size:19px}.nav-btn.active{background:#2b233b;color:var(--lime)}
+.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#111018f2;backdrop-filter:blur(18px);border-top:1px solid #ffffff1b;padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.nav-btn{border:0;background:transparent;color:#8e899e;border-radius:12px;padding:7px 5px;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}.nav-btn .ico{font-size:19px}.nav-btn.active{background:#2b233b;color:var(--lime)}
 footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
 .toast{position:fixed;z-index:30;left:50%;bottom:88px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#e5ffd0;color:#111;padding:11px 15px;border-radius:10px;font-size:11px;font-weight:800;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
 /* Game detail experience */
@@ -93,7 +93,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
 #bestSellGrid>.item>.muted{min-height:4.2em}
 #bestSellGrid>.item>.item-foot{margin-top:auto}
 @media(max-width:480px){#bestSellGrid{gap:10px}#bestSellGrid>.item{min-height:290px;padding:9px}#bestSellGrid>.item>.art{height:105px;flex-basis:105px}#bestSellGrid>.item>h3{font-size:14px;line-height:1.3}#bestSellGrid>.item>.muted{font-size:11px;line-height:1.4}}
-</style></head>
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:15px}.admin-stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px}.admin-stat small{display:block;color:var(--muted);font-size:10px}.admin-stat strong{font:700 21px 'Space Grotesk'}.admin-panel{margin:14px 0}.admin-order{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff12}.admin-order small{display:block;color:var(--muted);font-size:10px}.admin-order-controls{display:flex;gap:6px;align-items:center}.admin-order-controls select{background:#0e0e14;color:white;border:1px solid var(--line);padding:8px;border-radius:8px}.admin-list{margin-top:12px}.admin-product{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff12;font-size:11px}.admin-messages{max-height:260px;overflow:auto;margin:10px 0}.admin-message{padding:9px;margin:7px 0;border-radius:10px;background:#24202e;font-size:11px;overflow-wrap:anywhere}@media(max-width:600px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-order{grid-template-columns:1fr}.admin-order-controls{flex-wrap:wrap}} </style></head>
 <body>
 <div class="announce">NAGA GAMING TOP-UP / LEVEL UP YOUR GAME</div>
 <header><div class="wrap head"><a class="brand" href="#" onclick="go('hot');return false"><img class="mark-logo" src="zero-logo.png" alt="Naga Gaming Top-up logo"><span><strong>NAGA</strong><small>GAMING TOP-UP</small></span></a><div class="head-right"><span class="online">● CATALOGUE PREVIEW</span><button class="avatar" onclick="handleProfileClick()" aria-label="Open profile"><img src="zero-logo.png" alt="Naga Gaming Top-up"></button></div></div></header>
@@ -168,6 +168,14 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
 </div>
 </section>
 
+<section class="page" id="page-admin">
+<div class="page-top"><div><div class="eyebrow">OWNER CONTROL CENTER</div><h1>Admin dashboard.</h1><p class="sub">Private management tools for Naga Gaming Top-up.</p></div><button class="small-btn" onclick="refreshAdminDashboard()">REFRESH ↻</button></div>
+<div class="admin-stats" id="adminStats"><div class="empty">Loading owner data…</div></div>
+<div class="panel admin-panel"><h3>Orders</h3><div id="adminOrders" class="empty">Loading…</div></div>
+<div class="panel admin-panel"><h3>Product catalogue</h3><p class="muted">Only add prices confirmed by your supplier.</p><form id="adminProductForm" onsubmit="saveAdminProduct(event)">
+<input class="field" id="adminSku" required maxlength="80" placeholder="SKU"><input class="field" id="adminGame" required maxlength="80" placeholder="Game name"><input class="field" id="adminPackage" required maxlength="120" placeholder="Package name"><input class="field" id="adminPrice" required type="number" min="0" max="1000000" step="0.01" placeholder="Retail price ₹"><input class="field" id="adminFields" placeholder="Required fields, comma-separated"><label class="muted"><input id="adminActive" type="checkbox"> Make visible to customers</label><button class="btn" type="submit">SAVE PACKAGE</button></form><div id="adminProducts" class="admin-list empty">Loading…</div></div>
+<div class="panel admin-panel"><h3>Customer support</h3><select id="adminConversation" class="field" onchange="loadAdminConversation()"><option value="">Select conversation</option></select><div id="adminMessages" class="admin-messages empty">Choose a conversation.</div><form onsubmit="replyAdminSupport(event)"><textarea id="adminReplyText" class="field" rows="3" maxlength="4000" placeholder="Write a staff reply…" required></textarea><button class="btn" type="submit">SEND STAFF REPLY</button></form></div>
+<p class="membership-note">Owner actions are checked server-side by Supabase. Never share login credentials or API secrets.</p></section>
 <section class="page" id="page-membership">
  <div class="page-top"><div><div class="eyebrow">PAGE 04 / NAGA REWARDS CLUB</div><h1>Play. Earn. Belong.</h1><p class="sub">Unlock more value every time you play with Naga Gaming Top-up.</p></div><div class="page-number">04 — 04</div></div>
  <div class="membership-dashboard">
@@ -248,7 +256,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
 <button class="nav-btn active" id="nav-hot" onclick="go('hot')"><span class="ico">✦</span>HOT & NEW</button>
 <button class="nav-btn" id="nav-store" onclick="go('store')"><span class="ico">▦</span>GAME STORE</button>
 <button class="nav-btn" id="nav-me" onclick="go('me')"><span class="ico">◉</span>MY ACCOUNT</button>
-<button class="nav-btn" id="nav-membership" onclick="go('membership')"><span class="ico">♛</span>MEMBERSHIP</button>
+<button class="nav-btn" id="nav-membership" onclick="go('membership')"><span class="ico">♛</span>MEMBERSHIP</button><button class="nav-btn" id="nav-admin" onclick="go('admin')" style="display:none"><span class="ico">⚙</span>ADMIN</button>
 </nav>
 <div class="detail-backdrop" id="detailBackdrop" onclick="if(event.target===this)closeDetails()" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
  <section class="detail-sheet"><div class="detail-head"><div><div class="eyebrow">NAGA / PRODUCT DETAILS</div><h2 id="detailTitle">Choose your game</h2><span class="demo-flag">CATALOGUE PREVIEW</span></div><button class="detail-close" onclick="closeDetails()" aria-label="Close">×</button></div>
@@ -277,6 +285,7 @@ let zeroSupabase = null;
 let zeroAuthReady = false;
 function setAuthMessage(message){const el=document.getElementById('authMessage');if(el)el.textContent=message;}
 function renderZeroUser(user){
+ const adminNav=document.getElementById('nav-admin');if(adminNav)adminNav.style.display='none';if(user)setTimeout(async()=>{try{const {data}=await zeroSupabase.rpc('is_store_admin');if(data===true&&adminNav)adminNav.style.display='flex';}catch(e){console.warn('Owner role check failed',e);}},0);
  const signedIn=!!user;loadZeroMembership(user);loadZeroLoyaltyHistory(user);loadZeroOrders(user);loadZeroGameProfiles(user);loadSupportConversation(user);
  const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email?.split('@')[0]||'Welcome, gamer!';
  const email=user?.email||'';
@@ -584,6 +593,30 @@ document.addEventListener('DOMContentLoaded',initZeroAuth);
 </script>
 <script>
 let currentCategory='all',toastTimer;
+
+let adminOwnerUserId=null;
+async function refreshAdminDashboard(){
+ const {data:{user},error:ue}=await zeroSupabase.auth.getUser();if(ue||!user){notify('Sign in with the owner account.');return;}
+ const {data:ok,error:re}=await zeroSupabase.rpc('is_store_admin');if(re||ok!==true){notify('Owner access denied.');go('me');return;}
+ const [orders,products,convs,customers,members]=await Promise.all([
+ zeroSupabase.from('orders').select('id,user_id,game,package_name,amount,status,created_at').order('created_at',{ascending:false}).limit(50),
+ zeroSupabase.from('product_catalog').select('sku,game,package_name,price_inr,active').order('game').limit(200),
+ zeroSupabase.from('support_conversations').select('id,user_id,subject,status,created_at').order('created_at',{ascending:false}).limit(50),
+ zeroSupabase.from('profiles').select('id',{count:'exact',head:true}),
+ zeroSupabase.from('memberships').select('user_id',{count:'exact',head:true})]);
+ const stats=document.getElementById('adminStats');stats.replaceChildren();
+ [['Orders',orders.data?.length||0],['Customers',customers.count??'—'],['Members',members.count??'—'],['Packages',products.data?.length||0]].forEach(([k,v])=>{let d=document.createElement('div');d.className='admin-stat';let a=document.createElement('small');a.textContent=k;let b=document.createElement('strong');b.textContent=v;d.append(a,b);stats.append(d);});
+ const oh=document.getElementById('adminOrders');oh.replaceChildren();if(orders.error)oh.textContent=orders.error.message;else if(!orders.data?.length)oh.textContent='No orders yet.';
+ (orders.data||[]).forEach(o=>{let row=document.createElement('div');row.className='admin-order';let info=document.createElement('div');let title=document.createElement('strong');title.textContent=(o.game||'Game')+' · '+(o.package_name||'Package');let sub=document.createElement('small');sub.textContent='₹'+Number(o.amount||0).toFixed(2)+' · '+new Date(o.created_at).toLocaleString()+' · '+o.user_id.slice(0,8);info.append(title,sub);let ctl=document.createElement('div');ctl.className='admin-order-controls';let sel=document.createElement('select');['pending','processing','successful','failed','refunded'].forEach(v=>{let op=document.createElement('option');op.value=v;op.textContent=v.toUpperCase();op.selected=(o.status==='completed'?'successful':o.status==='paid'?'processing':o.status)===v;sel.append(op)});let btn=document.createElement('button');btn.className='small-btn';btn.textContent='UPDATE';btn.onclick=()=>updateAdminOrder(o.id,sel.value);ctl.append(sel,btn);row.append(info,ctl);oh.append(row)});
+ const ph=document.getElementById('adminProducts');ph.replaceChildren();if(products.error)ph.textContent=products.error.message;else if(!products.data?.length)ph.textContent='No packages in catalogue.';(products.data||[]).forEach(p=>{let d=document.createElement('div');d.className='admin-product';let a=document.createElement('span');a.textContent=p.game+' · '+p.package_name+' · ₹'+Number(p.price_inr).toFixed(2);let b=document.createElement('strong');b.textContent=p.active?'ACTIVE':'HIDDEN';d.append(a,b);ph.append(d)});
+ const cs=document.getElementById('adminConversation'),old=cs.value;cs.replaceChildren();let first=document.createElement('option');first.value='';first.textContent='Select conversation';cs.append(first);(convs.data||[]).forEach(c=>{let op=document.createElement('option');op.value=c.id;op.textContent=(c.subject||'Support').slice(0,55)+' · '+c.status+' · '+c.user_id.slice(0,8);cs.append(op)});if(old&&[...(convs.data||[])].some(c=>c.id===old))cs.value=old;if(cs.value)await loadAdminConversation();
+}
+async function updateAdminOrder(id,status){const {error}=await zeroSupabase.rpc('admin_set_order_status',{p_order_id:id,p_status:status,p_note:'Updated by owner'});if(error){notify('Update failed: '+error.message);return;}notify('Order status updated.');await refreshAdminDashboard()}
+async function saveAdminProduct(e){e.preventDefault();const fields=document.getElementById('adminFields').value.split(',').map(x=>x.trim()).filter(Boolean);const args={p_sku:document.getElementById('adminSku').value.trim(),p_game:document.getElementById('adminGame').value.trim(),p_package_name:document.getElementById('adminPackage').value.trim(),p_price:Number(document.getElementById('adminPrice').value),p_required_fields:fields,p_active:document.getElementById('adminActive').checked};const {error}=await zeroSupabase.rpc('admin_upsert_product',args);if(error){notify('Save failed: '+error.message);return;}e.target.reset();notify('Package saved.');await refreshAdminDashboard()}
+async function loadAdminConversation(){const id=document.getElementById('adminConversation').value,host=document.getElementById('adminMessages');host.replaceChildren();if(!id){host.textContent='Choose a conversation.';return;}const {data,error}=await zeroSupabase.from('support_messages').select('user_id,message,created_at').eq('conversation_id',id).order('created_at',{ascending:true}).limit(100);if(error){host.textContent=error.message;return;}(data||[]).forEach(m=>{let d=document.createElement('div');d.className='admin-message';d.textContent=m.message+' · '+new Date(m.created_at).toLocaleString();host.append(d)});host.scrollTop=host.scrollHeight}
+async function replyAdminSupport(e){e.preventDefault();const id=document.getElementById('adminConversation').value,message=document.getElementById('adminReplyText').value.trim();if(!id){notify('Choose a conversation.');return;}const {error}=await zeroSupabase.rpc('admin_reply_support',{p_conversation_id:id,p_message:message});if(error){notify('Reply failed: '+error.message);return;}document.getElementById('adminReplyText').value='';notify('Staff reply sent.');await loadAdminConversation()}
+async function openAdminDashboard(){const {data:{user}}=await zeroSupabase.auth.getUser();adminOwnerUserId=user?.id||null;const {data:ok,error}=await zeroSupabase.rpc('is_store_admin');if(error||ok!==true){notify('Owner access denied.');return;}go('admin');await refreshAdminDashboard()}
+
 function go(name){const page=document.getElementById('page-'+name);const nav=document.getElementById('nav-'+name);if(!page||!nav)return;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));page.classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));nav.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 function switchMembershipPath(path){
  const monthly=path==='monthly';
