@@ -29,6 +29,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:105px}.layout-two{grid-template-columns:1fr}.page-top{align-items:start}.page-number{padding-top:8px}.hero{padding:25px;min-height:245px}.hero:after{right:-8%;font-size:190px}.section-head p{display:none}}
 @media(min-width:761px){main{padding-bottom:35px}.bottom-nav{position:static;width:min(680px,calc(100% - 36px));margin:20px auto 0;border:1px solid var(--line);border-radius:16px;padding:8px}.nav-btn{flex-direction:row;justify-content:center}.toast{bottom:25px}}
 
+.game-profile-editor{margin-top:16px;padding:15px;background:#0f0e15;border:1px solid var(--line);border-radius:13px}.game-profile-editor h4{font:700 15px 'Space Grotesk';margin:0 0 10px}.saved-game-profile{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12}.saved-game-profile:last-child{border-bottom:0}.saved-game-profile strong{display:block;font-size:12px}.saved-game-profile small{display:block;color:var(--muted);font-size:10px;overflow-wrap:anywhere}.profile-actions{display:flex;gap:6px;flex-shrink:0}.profile-actions button{border:1px solid var(--line);background:#211d2a;color:#eee;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:800}.profile-actions .delete{border-color:#704044;color:#ffb5b5}
 /* ZERO Membership dashboard — integrated */
 .membership-dashboard{display:grid;gap:16px}
 .member-hero{position:relative;overflow:hidden;padding:25px;border:1px solid #514466;border-radius:20px;background:radial-gradient(circle at 88% 10%,#a78bfa25,transparent 34%),linear-gradient(115deg,#211a31,#14131c 75%)}
@@ -99,6 +100,23 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
 <div class="page-top"><div><div class="eyebrow">PAGE 03 / YOUR PLAYER SPACE</div><h1>My ZERO.</h1><p class="sub">Your account, purchases and help desk in one place.</p></div><div class="page-number">03 — 04</div></div>
 <div class="layout-two">
 <div class="panel"><h3>Player profile</h3><div class="profile-row"><div class="big-avatar" id="profileInitial">Z</div><div><strong id="profileName">Welcome, gamer!</strong><small id="profileStatus">Guest account · Sign in with Google</small></div></div><label class="muted">Display name</label><input class="field" id="profileDisplayName" value="Guest Player" readonly><label class="muted">Email address</label><input class="field" id="profileEmail" placeholder="Sign in to add your email" readonly><button class="btn" id="googleLoginButton" onclick="googleSignIn()">CONTINUE WITH GOOGLE</button><button class="small-btn" id="googleLogoutButton" style="display:none;margin-top:10px" onclick="googleSignOut()">SIGN OUT</button><p class="muted" id="authMessage" aria-live="polite" style="margin-top:10px">Secure Google sign-in powered by Supabase.</p></div>
+<div class="panel" style="grid-column:1/-1" id="gameProfilesPanel">
+ <h3>My Game Profiles</h3>
+ <p class="muted">Save your player IDs once. You can edit or delete them whenever they change.</p>
+ <div id="savedGameProfiles" class="empty">Sign in to manage your saved game profiles.</div>
+ <div class="game-profile-editor">
+  <h4 id="gameProfileFormTitle">Add a game profile</h4>
+  <label class="detail-label" for="gameProfileGame">Game</label>
+  <select class="field" id="gameProfileGame" onchange="renderGameProfileFields()">
+   <option>BGMI</option><option>Free Fire</option><option>Mobile Legends</option><option>Genshin Impact</option><option>Honkai: Star Rail</option><option>Valorant</option><option>Call of Duty Mobile</option><option>Roblox</option>
+  </select>
+  <label class="detail-label" for="gameProfileNickname">In-game name (optional)</label>
+  <input class="detail-input" id="gameProfileNickname" maxlength="80" placeholder="Your in-game name">
+  <div id="gameProfileFields"></div>
+  <div class="detail-actions" style="margin-top:14px"><button class="btn" id="saveGameProfileButton" type="button" onclick="saveGameProfile()">SAVE PROFILE</button><button class="btn secondary" type="button" onclick="resetGameProfileForm()">CANCEL</button></div>
+  <p class="muted" id="gameProfileMessage" aria-live="polite"></p>
+ </div>
+</div>
 <div class="panel">
   <h3>Order history</h3>
   <div id="orderHistoryList" class="empty">Loading your orders...</div>
@@ -187,7 +205,7 @@ let zeroSupabase = null;
 let zeroAuthReady = false;
 function setAuthMessage(message){const el=document.getElementById('authMessage');if(el)el.textContent=message;}
 function renderZeroUser(user){
- const signedIn=!!user;loadZeroMembership(user);loadZeroOrders(user);
+ const signedIn=!!user;loadZeroMembership(user);loadZeroOrders(user);loadZeroGameProfiles(user);
  const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email?.split('@')[0]||'Welcome, gamer!';
  const email=user?.email||'';
  const initial=(name.trim()[0]||'Z').toUpperCase();
@@ -300,6 +318,85 @@ async function loadZeroMembership(user){
     list.textContent='Could not load orders. Please try again later.';
   }
  }
+
+let editingGameProfile = null;
+function renderGameProfileFields(values={}){
+ const game=document.getElementById('gameProfileGame')?.value;
+ const spec=GAME_DATA[game];
+ const host=document.getElementById('gameProfileFields');
+ if(!host||!spec)return;
+ host.replaceChildren();
+ spec.fields.forEach((field,i)=>{
+  const label=document.createElement('label');label.className='detail-label';label.textContent=field;label.htmlFor='savedGameField'+i;
+  const input=document.createElement('input');input.className='detail-input';input.id='savedGameField'+i;input.dataset.field=field;input.maxLength=128;input.autocomplete='off';input.placeholder='Enter '+field;
+  input.value=values[field]||'';
+  host.append(label,input);
+ });
+}
+function resetGameProfileForm(){
+ editingGameProfile=null;
+ document.getElementById('gameProfileFormTitle').textContent='Add a game profile';
+ document.getElementById('saveGameProfileButton').textContent='SAVE PROFILE';
+ document.getElementById('gameProfileNickname').value='';
+ renderGameProfileFields();
+ document.getElementById('gameProfileMessage').textContent='';
+}
+async function loadZeroGameProfiles(user){
+ const list=document.getElementById('savedGameProfiles');if(!list)return;
+ if(!user){list.className='empty';list.textContent='Sign in to manage your saved game profiles.';return;}
+ list.className='';list.textContent='Loading saved profiles…';
+ try{
+  const {data,error}=await zeroSupabase.from('game_profiles').select('game,player_details,display_name,updated_at').eq('user_id',user.id).order('game');
+  if(error)throw error;
+  list.replaceChildren();
+  if(!data?.length){list.className='empty';list.textContent='No saved game profiles yet. Add one below.';return;}
+  data.forEach(profile=>{
+   const row=document.createElement('div');row.className='saved-game-profile';
+   const info=document.createElement('div');const title=document.createElement('strong');title.textContent=profile.game+(profile.display_name?' · '+profile.display_name:'');
+   const detail=document.createElement('small');detail.textContent=Object.entries(profile.player_details||{}).map(([k,v])=>k+': '+v).join(' · ');
+   info.append(title,detail);
+   const actions=document.createElement('div');actions.className='profile-actions';
+   const edit=document.createElement('button');edit.type='button';edit.textContent='EDIT';edit.addEventListener('click',()=>editGameProfile(profile));
+   const del=document.createElement('button');del.type='button';del.textContent='DELETE';del.className='delete';del.addEventListener('click',()=>deleteGameProfile(profile.game));
+   actions.append(edit,del);row.append(info,actions);list.append(row);
+  });
+ }catch(err){console.error('ZERO game profiles:',err);list.className='empty';list.textContent='Could not load saved game profiles.';}
+}
+function editGameProfile(profile){
+ editingGameProfile=profile.game;
+ document.getElementById('gameProfileGame').value=profile.game;
+ document.getElementById('gameProfileGame').disabled=true;
+ document.getElementById('gameProfileNickname').value=profile.display_name||'';
+ renderGameProfileFields(profile.player_details||{});
+ document.getElementById('gameProfileFormTitle').textContent='Edit '+profile.game+' profile';
+ document.getElementById('saveGameProfileButton').textContent='UPDATE PROFILE';
+ document.getElementById('gameProfileMessage').textContent='Change the details and save your update.';
+ document.getElementById('gameProfilesPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function saveGameProfile(){
+ if(!zeroSupabase){notify('Secure services are still loading.');return;}
+ const {data:{user},error:userError}=await zeroSupabase.auth.getUser();
+ if(userError||!user){notify('Please sign in with Google first.');return;}
+ const game=document.getElementById('gameProfileGame').value;
+ const inputs=[...document.querySelectorAll('#gameProfileFields input')];
+ const player_details={};inputs.forEach(input=>player_details[input.dataset.field]=input.value.trim());
+ if(inputs.some(input=>!input.value.trim())){document.getElementById('gameProfileMessage').textContent='Please complete every required ID field.';return;}
+ const payload={user_id:user.id,game,player_details,display_name:document.getElementById('gameProfileNickname').value.trim()||null,updated_at:new Date().toISOString()};
+ const button=document.getElementById('saveGameProfileButton');button.disabled=true;button.textContent='SAVING…';
+ try{
+  const {error}=await zeroSupabase.from('game_profiles').upsert(payload,{onConflict:'user_id,game'});
+  if(error)throw error;
+  document.getElementById('gameProfileGame').disabled=false;resetGameProfileForm();await loadZeroGameProfiles(user);notify('Your '+game+' profile has been saved.');
+ }catch(err){console.error('Save game profile:',err);document.getElementById('gameProfileMessage').textContent=err.message||'Could not save profile.';}
+ finally{button.disabled=false;button.textContent=editingGameProfile?'UPDATE PROFILE':'SAVE PROFILE';}
+}
+async function deleteGameProfile(game){
+ if(!zeroSupabase||!confirm('Delete your saved '+game+' profile?'))return;
+ const {data:{user}}=await zeroSupabase.auth.getUser();if(!user)return;
+ try{const {error}=await zeroSupabase.from('game_profiles').delete().eq('user_id',user.id).eq('game',game);if(error)throw error;await loadZeroGameProfiles(user);resetGameProfileForm();notify(game+' profile deleted.');}
+ catch(err){console.error('Delete game profile:',err);notify('Could not delete this profile.');}
+}
+document.getElementById('gameProfileGame')?.addEventListener('change',()=>{document.getElementById('gameProfileGame').disabled=false;renderGameProfileFields();});
 async function initZeroAuth(){
  if(!window.supabase?.createClient){setAuthMessage('Could not load the secure sign-in library. Refresh and try again.');return;}
  if(ZERO_SUPABASE_URL.includes('PASTE_')||ZERO_SUPABASE_ANON_KEY.includes('PASTE_')){setAuthMessage('Setup needed: add your Supabase Project URL and publishable/anon key in the code.');return;}
