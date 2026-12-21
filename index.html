@@ -277,7 +277,7 @@ let zeroSupabase = null;
 let zeroAuthReady = false;
 function setAuthMessage(message){const el=document.getElementById('authMessage');if(el)el.textContent=message;}
 function renderZeroUser(user){
- const signedIn=!!user;loadZeroMembership(user);loadZeroLoyaltyHistory(user);loadZeroOrders(user);loadZeroGameProfiles(user);
+ const signedIn=!!user;loadZeroMembership(user);loadZeroLoyaltyHistory(user);loadZeroOrders(user);loadZeroGameProfiles(user);loadSupportConversation(user);
  const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email?.split('@')[0]||'Welcome, gamer!';
  const email=user?.email||'';
  const initial=(name.trim()[0]||'Z').toUpperCase();
@@ -623,6 +623,25 @@ async function continueDemo(){if(!zeroSupabase){notify('Secure services are stil
 function setCategory(cat,button){currentCategory=cat;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));button.classList.add('active');filterGames()}
 function filterGames(){let q=document.getElementById('gameSearch').value.toLowerCase();let visible=0;document.querySelectorAll('.game').forEach(card=>{let ok=(currentCategory==='all'||card.dataset.category===currentCategory)&&card.dataset.name.includes(q);card.style.display=ok?'':'none';if(ok)visible++});document.getElementById('noGames').style.display=visible?'none':'block'}
 let activeSupportConversationId=null,activeSupportUserId=null;
+async function loadSupportConversation(user){
+ const log=document.getElementById('chat');if(!log)return;
+ if(!user){activeSupportConversationId=null;activeSupportUserId=null;log.replaceChildren();const welcome=document.createElement('div');welcome.className='bubble';welcome.textContent='Sign in to start a private support conversation.';log.append(welcome);return;}
+ try{
+  const {data:conversation,error}=await zeroSupabase.from('support_conversations')
+   .select('id,subject,status,created_at').eq('user_id',user.id).eq('status','open')
+   .order('created_at',{ascending:false}).limit(1).maybeSingle();
+  if(error)throw error;
+  log.replaceChildren();
+  if(!conversation){activeSupportConversationId=null;activeSupportUserId=user.id;const welcome=document.createElement('div');welcome.className='bubble';welcome.textContent='Welcome to Naga Gaming Top-up support. Send a message to open a private support conversation.';log.append(welcome);return;}
+  activeSupportConversationId=conversation.id;activeSupportUserId=user.id;
+  const {data:messages,error:messageError}=await zeroSupabase.from('support_messages')
+   .select('message,user_id,created_at').eq('conversation_id',conversation.id).order('created_at',{ascending:true}).limit(50);
+  if(messageError)throw messageError;
+  if(!messages?.length){const empty=document.createElement('div');empty.className='bubble';empty.textContent='Your support conversation is open. Send your message below.';log.append(empty);return;}
+  messages.forEach(message=>{const bubble=document.createElement('div');bubble.className='bubble'+(message.user_id===user.id?' me':'');bubble.textContent=message.message;log.append(bubble);});
+  log.scrollTop=log.scrollHeight;
+ }catch(err){console.error('Load support conversation:',err);log.textContent='Support history could not be loaded. You can still try sending a new message.';}
+}
 async function sendChat(e){
  e.preventDefault();const field=document.getElementById('chatInput');const value=(field?.value||'').trim();if(!value)return;
  if(!zeroSupabase){notify('Secure support is still loading.');return;}
