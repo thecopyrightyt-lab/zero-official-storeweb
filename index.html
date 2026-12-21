@@ -35,24 +35,24 @@
 <article class="item game" data-category="pc" data-name="valorant"><div class="art a6"><b>VAL</b></div><h3>Valorant</h3><div class="muted">VP points</div><div class="item-foot"><span class="price">Packages</span><button class="small-btn" data-zero-click="game-valorant">VIEW</button></div></article>
 <article class="item game" data-category="mobile" data-name="call of duty mobile"><div class="art a7"><b>CODM</b></div><h3>Call of Duty Mobile</h3><div class="muted">CP points</div><div class="item-foot"><span class="price">Packages</span><button class="small-btn" data-zero-click="game-codm">VIEW</button></div></article>
 <article class="item game" data-category="pc" data-name="roblox"><div class="art a8"><b>RBLX</b></div><h3>Roblox</h3><div class="muted">Robux</div><div class="item-foot"><span class="price">Packages</span><button class="small-btn" data-zero-click="game-roblox">VIEW</button></div></article>
-</div><p class="muted" id="noGames" style="display:none">No games match your search.</p>
+</div><p class="muted" id="noGames" class="hidden">No games match your search.</p>
 </section>
 <section class="page" id="page-me">
 <div class="page-top"><div><div class="eyebrow">PAGE 03 / YOUR PLAYER SPACE</div><h1>My ZERO.</h1><p class="sub">Your account, purchases and help desk in one place.</p></div><div class="page-number">03 — 04</div></div>
 <div class="layout-two">
-<div class="panel"><h3>Player profile</h3><div class="profile-row"><div class="big-avatar" id="profileInitial">Z</div><div><strong id="profileName">Welcome, gamer!</strong><small id="profileStatus">Guest account · Sign in with Google</small></div></div><label class="muted">Display name</label><input class="field" id="profileDisplayName" value="Guest Player" readonly><label class="muted">Email address</label><input class="field" id="profileEmail" placeholder="Sign in to add your email" readonly><button class="btn" id="googleLoginButton" data-zero-click="google-sign-in">CONTINUE WITH GOOGLE</button><button class="small-btn" id="googleLogoutButton" style="display:none;margin-top:10px" data-zero-click="google-sign-out">SIGN OUT</button><p class="muted" id="authMessage" aria-live="polite" style="margin-top:10px">Secure Google sign-in powered by Supabase.</p></div>
+<div class="panel"><h3>Player profile</h3><div class="profile-row"><div class="big-avatar" id="profileInitial">Z</div><div><strong id="profileName">Welcome, gamer!</strong><small id="profileStatus">Guest account · Sign in with Google</small></div></div><label class="muted">Display name</label><input class="field" id="profileDisplayName" value="Guest Player" readonly><label class="muted">Email address</label><input class="field" id="profileEmail" placeholder="Sign in to add your email" readonly><button class="btn" id="googleLoginButton" data-zero-click="google-sign-in">CONTINUE WITH GOOGLE</button><button class="small-btn" id="googleLogoutButton" class="hidden mt-10" data-zero-click="google-sign-out">SIGN OUT</button><p class="muted" id="authMessage" aria-live="polite" class="mt-10">Secure Google sign-in powered by Supabase.</p></div>
 <div class="panel">
   <h3>Order history</h3>
   <div id="orderHistoryList" class="empty">Loading your orders...</div>
 </div>
-<div class="panel" style="grid-column:1/-1"><h3>Online customer service</h3><p class="muted">Send a message to the ZERO support team. This preview chat does not send messages to a real agent yet.</p><div class="chatbox" id="chat"><div class="bubble">Welcome to ZERO support. How can we help you today?</div></div><form class="chat-form" data-zero-submit="legacy-chat"><input id="chatInput" placeholder="Type your message..." aria-label="Message"><button class="btn" type="submit">SEND</button></form></div>
+<div class="panel" class="grid-full"><h3>Online customer service</h3><p class="muted">Send a message to the ZERO support team. This preview chat does not send messages to a real agent yet.</p><div class="chatbox" id="chat"><div class="bubble">Welcome to ZERO support. How can we help you today?</div></div><form class="chat-form" data-zero-submit="legacy-chat"><input id="chatInput" placeholder="Type your message..." aria-label="Message"><button class="btn" type="submit">SEND</button></form></div>
 </div>
 </section>
 
 <section class="page" id="page-membership">
  <div class="page-top"><div><div class="eyebrow">PAGE 04 / THE ZERO CLUB</div><h1>Play. Earn. Belong.</h1><p class="sub">Unlock more value every time you play with ZERO.</p></div><div class="page-number">04 — 04</div></div>
  <div class="membership-dashboard">
-  <section class="member-hero"><div class="member-hero-content"><div class="eyebrow">ZERO MEMBERSHIP</div><h2>Your game deserves<br><span style="color:var(--lime)">more rewards.</span></h2><p>Choose a monthly membership or build loyalty through eligible purchases. Your progress and benefits will live here.</p><div class="member-status">● ● <span id="memberStatus">LOADING MEMBERSHIP...</span></div></div></section>
+  <section class="member-hero"><div class="member-hero-content"><div class="eyebrow">ZERO MEMBERSHIP</div><h2>Your game deserves<br><span class="text-lime">more rewards.</span></h2><p>Choose a monthly membership or build loyalty through eligible purchases. Your progress and benefits will live here.</p><div class="member-status">● ● <span id="memberStatus">LOADING MEMBERSHIP...</span></div></div></section>
   <div class="member-stats">
    <div class="member-stat"><small>YOUR CURRENT TIER</small><strong><strong id="memberTier">FREE</strong></strong></div>
    <div class="member-stat"><small>LOYALTY POINTS</small><strong id="memberPoints">0 PTS</strong></div>
@@ -65,7 +65,7 @@
    <article class="membership-card vip"><span class="tier-label">THE ELITE EXPERIENCE</span><h3>VIP</h3><div class="tier-price">Monthly price to be announced</div><ul><li>All eligible PLUS benefits</li><li>VIP support priority</li><li>Exclusive VIP promotions</li><li>Special loyalty rewards</li></ul><button class="btn" type="button" data-zero-click="tier-vip">EXPLORE VIP ↗</button></article>
   </div>
   <section class="membership-path">
-   <div class="section-head" style="margin:0"><div><h2>Two ways to level up</h2><p>Choose the membership route that suits you.</p></div></div>
+   <div class="section-head" class="margin-0"><div><h2>Two ways to level up</h2><p>Choose the membership route that suits you.</p></div></div>
    <div class="membership-path-tabs" role="tablist" aria-label="Membership routes">
     <button class="path-tab active" id="path-tab-monthly" type="button" role="tab" aria-selected="true" aria-controls="path-monthly" data-zero-click="path-monthly">MONTHLY MEMBERSHIP</button>
     <button class="path-tab" id="path-tab-loyalty" type="button" role="tab" aria-selected="false" aria-controls="path-loyalty" data-zero-click="path-loyalty">LOYALTY UNLOCK</button>
@@ -82,7 +82,7 @@
    </div>
   </section>
   <div class="membership-lower">
-   <section class="panel"><h3>Earn through loyalty</h3><p class="muted">Your eligible purchases can contribute to loyalty progress. Final points and upgrade thresholds will be configured by ZERO.</p><div class="member-stats" style="grid-template-columns:1fr 1fr"><div class="member-stat"><small>POINTS BALANCE</small><strong id="memberPointsLower">0</strong></div><div class="member-stat"><small>SPEND PROGRESS</small><strong id="memberSpendLower">₹0</strong></div></div><div class="loyalty-track"><span></span></div><small class="muted">Your next tier progress will appear after the loyalty rules are activated.</small></section>
+   <section class="panel"><h3>Earn through loyalty</h3><p class="muted">Your eligible purchases can contribute to loyalty progress. Final points and upgrade thresholds will be configured by ZERO.</p><div class="member-stats" class="member-stats-two"><div class="member-stat"><small>POINTS BALANCE</small><strong id="memberPointsLower">0</strong></div><div class="member-stat"><small>SPEND PROGRESS</small><strong id="memberSpendLower">₹0</strong></div></div><div class="loyalty-track"><span></span></div><small class="muted">Your next tier progress will appear after the loyalty rules are activated.</small></section>
    <section class="panel"><h3>Membership controls</h3><p class="muted"><p id="memberControlText" class="muted">Loading your membership details...</p><div class="security-note"><div id="memberSecurityNote" class="security-note">Your membership information is securely linked to your account.</div><button class="small-btn" type="button" data-zero-click="membership-manage">MANAGE MEMBERSHIP</button></section>
   </div>
   <div class="section-head"><div><h2>Built with trust</h2><p>Membership features will follow the same security standards as checkout.</p></div></div>
@@ -104,7 +104,7 @@
 </nav>
 <div class="detail-backdrop" id="detailBackdrop" data-zero-click="details-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
  <section class="detail-sheet"><div class="detail-head"><div><div class="eyebrow">ZERO / PRODUCT DETAILS</div><h2 id="detailTitle">Choose your game</h2><span class="demo-flag">CATALOGUE PREVIEW</span></div><button class="detail-close" data-zero-click="details-close" aria-label="Close">×</button></div>
- <p class="detail-note" id="detailHint">Select a package and enter your player details.</p><h3 style="font:700 15px 'Space Grotesk';margin:16px 0 5px">Select a package · <span id="detailCurrency">—</span></h3><div class="package-list" id="packageList"></div><div id="detailFields"></div><div class="detail-summary"><span>Selected item</span><strong id="selectedPackage">Choose a package</strong></div><p class="detail-note">Demo only: package amounts and prices must be configured and verified before customers can place real orders.</p><div class="detail-actions"><button class="btn secondary" data-zero-click="details-close">BACK TO GAMES</button><button class="btn" data-zero-click="continue-demo">CONTINUE ↗</button></div></section>
+ <p class="detail-note" id="detailHint">Select a package and enter your player details.</p><h3 class="detail-subhead">Select a package · <span id="detailCurrency">—</span></h3><div class="package-list" id="packageList"></div><div id="detailFields"></div><div class="detail-summary"><span>Selected item</span><strong id="selectedPackage">Choose a package</strong></div><p class="detail-note">Demo only: package amounts and prices must be configured and verified before customers can place real orders.</p><div class="detail-actions"><button class="btn secondary" data-zero-click="details-close">BACK TO GAMES</button><button class="btn" data-zero-click="continue-demo">CONTINUE ↗</button></div></section>
 </div>
 
 <button class="zero-chat-launch" id="zeroChatLaunch" type="button" data-zero-click="support-toggle" aria-expanded="false" aria-controls="zeroChatPanel">✦ ZERO AI SUPPORT</button>
