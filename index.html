@@ -135,12 +135,12 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
    </div>
    <div class="path-panel" id="path-loyalty" role="tabpanel" aria-labelledby="path-tab-loyalty">
     <h4>Let eligible purchases build your status.</h4>
-    <p>Customers will be able to earn loyalty points and progress toward higher tiers through eligible spend. ZERO still needs to define the points rate, qualifying purchases, tier thresholds and reward rules before this can go live.</p>
-    <div class="path-steps"><div class="path-step"><b>01 / SHOP</b><span>Place eligible orders through ZERO.</span></div><div class="path-step"><b>02 / EARN</b><span>Receive points after verified order completion.</span></div><div class="path-step"><b>03 / UNLOCK</b><span>Reach the published spend or points requirement.</span></div></div>
+    <p>Earn 1 loyalty point for every ₹100 on an eligible order after it is marked completed by ZERO’s server. Pending, failed and refunded orders do not earn points. PLUS/VIP thresholds and redemption rewards are still being finalized.</p>
+    <div class="path-steps"><div class="path-step"><b>01 / SHOP</b><span>Place eligible orders through ZERO.</span></div><div class="path-step"><b>02 / EARN</b><span>Earn 1 point per ₹100 after server-confirmed order completion.</span></div><div class="path-step"><b>03 / UNLOCK</b><span>Reach the published spend or points requirement.</span></div></div>
    </div>
   </section>
   <div class="membership-lower">
-   <section class="panel"><h3>Earn through loyalty</h3><p class="muted">Your eligible purchases can contribute to loyalty progress. Final points and upgrade thresholds will be configured by ZERO.</p><div class="member-stats" style="grid-template-columns:1fr 1fr"><div class="member-stat"><small>POINTS BALANCE</small><strong id="memberPointsLower">0</strong></div><div class="member-stat"><small>SPEND PROGRESS</small><strong id="memberSpendLower">₹0</strong></div></div><div class="loyalty-track"><span></span></div><small class="muted">Your next tier progress will appear after the loyalty rules are activated.</small></section>
+   <section class="panel"><h3>Earn through loyalty</h3><p class="muted">Earn 1 point per ₹100 on eligible completed orders. Tier-upgrade thresholds and reward redemption rules are not active yet.</p><div class="member-stats" style="grid-template-columns:1fr 1fr"><div class="member-stat"><small>POINTS BALANCE</small><strong id="memberPointsLower">0</strong></div><div class="member-stat"><small>SPEND PROGRESS</small><strong id="memberSpendLower">₹0</strong></div></div><div class="loyalty-track"><span></span></div><small class="muted">Points are recorded securely after eligible order completion; tier progress will appear once upgrade thresholds are published.</small></section>
    <section class="panel"><h3>Membership controls</h3><p id="memberControlText" class="muted">Loading your membership details...</p><div id="memberSecurityNote" class="security-note">Your membership information is securely linked to your account.</div><button class="small-btn" type="button" onclick="notify('Membership management will be enabled after secure account and billing setup.')">MANAGE MEMBERSHIP</button></section>
   </div>
   <div class="section-head"><div><h2>Built with trust</h2><p>Membership features will follow the same security standards as checkout.</p></div></div>
@@ -149,7 +149,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
    <div class="security-card"><div class="security-icon">◈</div><strong>Verified billing</strong><small>Subscription status confirmed by trusted server-side payment records.</small></div>
    <div class="security-card"><div class="security-icon">◎</div><strong>Clear rewards</strong><small>Transparent points, eligible spend and membership history.</small></div>
   </div>
-  <p class="membership-note">Preview only: membership prices, discounts, points, spend thresholds, renewal terms and benefits must be finalized before launch. This page does not collect payment or activate a paid tier.</p>
+  <p class="membership-note">Preview only: paid membership prices, discounts, tier thresholds, redemption rewards, renewal terms and benefits are not finalized. This page does not collect payment or activate a paid tier. Loyalty points are awarded server-side only after eligible orders are marked completed.</p>
  </div>
 </section>
 
@@ -235,7 +235,7 @@ async function loadZeroMembership(user){
    setText('memberSpend',formatZeroRupees(0));
    setText('memberPointsLower','0');
    setText('memberSpendLower',formatZeroRupees(0));
-   setText('memberControlText','You are viewing the ZERO FREE preview. Membership activation and loyalty tracking are not live yet.');
+   setText('memberControlText','You are viewing ZERO FREE. Loyalty rate: 1 point per ₹100 on eligible completed orders. Tier upgrades and paid plans remain in preview.');
    return;
   }
 
