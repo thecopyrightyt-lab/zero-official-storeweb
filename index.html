@@ -244,7 +244,55 @@ async function loadZeroMembership(user){
   console.error('ZERO Membership:',err);
  }
 }
- async function initZeroAuth(){
+ async function loadZeroOrders(user){
+  const list=document.getElementById('orderHistoryList');
+  if(!list)return;
+
+  if(!user){
+    list.textContent='Sign in to view your orders.';
+    return;
+  }
+
+  list.textContent='Loading your orders...';
+
+  try{
+    const {data,error}=await zeroSupabase
+      .from('orders')
+      .select('id,game,package_name,amount,status,created_at')
+      .eq('user_id',user.id)
+      .order('created_at',{ascending:false})
+      .limit(25);
+
+    if(error)throw error;
+
+    list.replaceChildren();
+
+    if(!data||data.length===0){
+      list.textContent='No orders yet. Your orders will appear here after checkout.';
+      return;
+    }
+
+    data.forEach(order=>{
+      const item=document.createElement('div');
+      item.className='order-item';
+
+      const title=document.createElement('strong');
+      title.textContent=order.game+' — '+order.package_name;
+
+      const details=document.createElement('p');
+      details.textContent=formatZeroRupees(order.amount)+' · '+order.status.toUpperCase();
+
+      const date=document.createElement('small');
+      date.textContent=new Date(order.created_at).toLocaleString('en-IN');
+
+      item.append(title,details,date);
+      list.appendChild(item);
+    });
+  }catch(err){
+    console.error('ZERO Orders:',err);
+    list.textContent='Could not load orders. Please try again later.';
+  }
+ }
  if(!window.supabase?.createClient){setAuthMessage('Could not load the secure sign-in library. Refresh and try again.');return;}
  if(ZERO_SUPABASE_URL.includes('PASTE_')||ZERO_SUPABASE_ANON_KEY.includes('PASTE_')){setAuthMessage('Setup needed: add your Supabase Project URL and publishable/anon key in the code.');return;}
  try{zeroSupabase=window.supabase.createClient(ZERO_SUPABASE_URL,ZERO_SUPABASE_ANON_KEY);zeroAuthReady=true;
