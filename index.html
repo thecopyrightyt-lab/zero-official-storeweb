@@ -622,7 +622,7 @@ function closeDetails(){document.getElementById('detailBackdrop').classList.remo
 async function continueDemo(){if(!zeroSupabase){notify('Secure services are still loading. Please try again in a moment.');return}if(!selectedSku){notify('Please select an available package first.');return}const {data:userData,error:userError}=await zeroSupabase.auth.getUser();if(userError||!userData?.user){notify('Please sign in with Google before creating an order.');return}const user=userData.user;if(!user){notify('Please sign in with Google before creating an order.');return}const inputs=[...document.querySelectorAll('#detailFields input')];const playerDetails={};inputs.forEach(input=>playerDetails[input.dataset.field]=input.value.trim());if(selectedRequiredFields.some(field=>!playerDetails[field])){notify('Please fill in all required player details.');return}if(!crypto.randomUUID){notify('Secure order creation is not supported on this browser.');return}const button=document.querySelector('.detail-actions .btn:last-child');button.disabled=true;button.textContent='CREATING…';try{const {data,error}=await zeroSupabase.functions.invoke('create-order',{body:{sku:selectedSku,idempotency_key:crypto.randomUUID(),player_details:playerDetails}});if(error)throw error;if(data?.error)throw new Error(data.error);if(!data?.order?.id)throw new Error('Order confirmation was not received.');closeDetails();await loadZeroOrders(user);notify('Order created: '+data.order.id+'. Payment is not enabled yet.');}catch(err){console.error('ZERO order creation:',err);notify(err.message||'Could not create the order. Please try again.');}finally{button.disabled=false;button.textContent='CONTINUE ↗';}}
 function setCategory(cat,button){currentCategory=cat;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));button.classList.add('active');filterGames()}
 function filterGames(){let q=document.getElementById('gameSearch').value.toLowerCase();let visible=0;document.querySelectorAll('.game').forEach(card=>{let ok=(currentCategory==='all'||card.dataset.category===currentCategory)&&card.dataset.name.includes(q);card.style.display=ok?'':'none';if(ok)visible++});document.getElementById('noGames').style.display=visible?'none':'block'}
-let activeSupportConversationId=null;
+let activeSupportConversationId=null,activeSupportUserId=null;
 async function sendChat(e){
  e.preventDefault();const field=document.getElementById('chatInput');const value=(field?.value||'').trim();if(!value)return;
  if(!zeroSupabase){notify('Secure support is still loading.');return;}
@@ -630,9 +630,9 @@ async function sendChat(e){
  if(userError||!user){notify('Please sign in before sending a support message.');return;}
  const button=document.querySelector('.chat-form button[type="submit"]');if(button){button.disabled=true;button.textContent='SENDING…';}
  try{
-  if(!activeSupportConversationId){
+  if(!activeSupportConversationId||activeSupportUserId!==user.id){
    const {data:conversation,error:conversationError}=await zeroSupabase.from('support_conversations').insert({user_id:user.id,subject:value.slice(0,80)}).select('id').single();
-   if(conversationError)throw conversationError;activeSupportConversationId=conversation.id;
+   if(conversationError)throw conversationError;activeSupportConversationId=conversation.id;activeSupportUserId=user.id;
   }
   const {error}=await zeroSupabase.from('support_messages').insert({conversation_id:activeSupportConversationId,user_id:user.id,message:value});
   if(error)throw error;
@@ -676,7 +676,7 @@ async function askZeroAI(message){
   pending.remove();
   zeroChatHistory.pop();
   console.error('JARVIS-AI:',err);
-  zeroAddMessage('JARVIS-AI is temporarily unavailable because the AI service needs its API billing credits restored. Please try again later.','bot');
+  zeroAddMessage('JARVIS-AI is temporarily unavailable right now. Please try again later or use the support message form in your profile.','bot');
  }finally{
   if(sendButton)sendButton.disabled=false;
   if(input){input.disabled=false;input.focus();}
