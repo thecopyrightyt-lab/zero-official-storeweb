@@ -99,7 +99,10 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
 <div class="page-top"><div><div class="eyebrow">PAGE 03 / YOUR PLAYER SPACE</div><h1>My ZERO.</h1><p class="sub">Your account, purchases and help desk in one place.</p></div><div class="page-number">03 — 04</div></div>
 <div class="layout-two">
 <div class="panel"><h3>Player profile</h3><div class="profile-row"><div class="big-avatar" id="profileInitial">Z</div><div><strong id="profileName">Welcome, gamer!</strong><small id="profileStatus">Guest account · Sign in with Google</small></div></div><label class="muted">Display name</label><input class="field" id="profileDisplayName" value="Guest Player" readonly><label class="muted">Email address</label><input class="field" id="profileEmail" placeholder="Sign in to add your email" readonly><button class="btn" id="googleLoginButton" onclick="googleSignIn()">CONTINUE WITH GOOGLE</button><button class="small-btn" id="googleLogoutButton" style="display:none;margin-top:10px" onclick="googleSignOut()">SIGN OUT</button><p class="muted" id="authMessage" aria-live="polite" style="margin-top:10px">Secure Google sign-in powered by Supabase.</p></div>
-<div class="panel"><h3>Order history</h3><div class="empty">No orders yet.<br>Your completed and pending orders will appear here after checkout is connected.</div></div>
+<div class="panel">
+  <h3>Order history</h3>
+  <div id="orderHistoryList" class="empty">Loading your orders...</div>
+</div>
 <div class="panel" style="grid-column:1/-1"><h3>Online customer service</h3><p class="muted">Send a message to the ZERO support team. This preview chat does not send messages to a real agent yet.</p><div class="chatbox" id="chat"><div class="bubble">Welcome to ZERO support. How can we help you today?</div></div><form class="chat-form" onsubmit="sendChat(event)"><input id="chatInput" placeholder="Type your message..." aria-label="Message"><button class="btn" type="submit">SEND</button></form></div>
 </div>
 </section>
