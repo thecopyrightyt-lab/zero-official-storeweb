@@ -119,7 +119,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
   <div class="section-head"><div><h2>Choose your membership</h2><p>Monthly plans · cancel or change subject to final terms.</p></div></div>
   <div class="membership-grid">
    <article class="membership-card current"><span class="tier-label">START HERE</span><h3>FREE</h3><div class="tier-price">₹0 / always free</div><ul><li>Access to the game catalogue</li><li>Standard customer support</li><li>Earn eligible loyalty points</li><li>Track orders in one place</li></ul><button class="small-btn" type="button" onclick="membershipAction('FREE')">CURRENT PLAN</button></article>
-   <article class="membership-card"><span class="tier-label">MORE FOR PLAYERS</span><h3>PLUS</h3><div class="tier-price">Monthly price to be announced</div><ul><li>PLUS member benefits</li><li>Enhanced support priority</li><li>Exclusive member offers</li><li>Bonus loyalty opportunities</li></ul><button class="btn" type="button" onclick="membershipAction('PLUS')">EXPLORE PLUS ↗</button></article>
+   <article class="membership-card"><span class="tier-label">MORE FOR PLAYERS</span><h3>PLUS</h3><div class="tier-price">₹199 / month</div><ul><li>PLUS member benefits</li><li>Enhanced support priority</li><li>Exclusive member offers</li><li>Bonus loyalty opportunities</li></ul><button class="btn" type="button" onclick="membershipAction('PLUS')">EXPLORE PLUS ↗</button></article>
    <article class="membership-card vip"><span class="tier-label">THE ELITE EXPERIENCE</span><h3>VIP</h3><div class="tier-price">Monthly price to be announced</div><ul><li>All eligible PLUS benefits</li><li>VIP support priority</li><li>Exclusive VIP promotions</li><li>Special loyalty rewards</li></ul><button class="btn" type="button" onclick="membershipAction('VIP')">EXPLORE VIP ↗</button></article>
   </div>
   <section class="membership-path">
@@ -149,7 +149,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
    <div class="security-card"><div class="security-icon">◈</div><strong>Verified billing</strong><small>Subscription status confirmed by trusted server-side payment records.</small></div>
    <div class="security-card"><div class="security-icon">◎</div><strong>Clear rewards</strong><small>Transparent points, eligible spend and membership history.</small></div>
   </div>
-  <p class="membership-note">Preview only: paid membership prices, discounts, tier thresholds, redemption rewards, renewal terms and benefits are not finalized. This page does not collect payment or activate a paid tier. Loyalty points are awarded server-side only after eligible orders are marked completed.</p>
+  <p class="membership-note">ZERO PLUS is listed at ₹199 per month. Subscription checkout and automatic renewal are not active yet; selecting a plan does not charge or activate a subscription. VIP pricing, final paid-plan benefits, loyalty thresholds and redemption rules will be announced separately. Loyalty points are awarded server-side only after eligible orders are marked completed.</p>
  </div>
 </section>
 
@@ -331,7 +331,7 @@ function switchMembershipPath(path){
  document.getElementById('path-tab-monthly').setAttribute('aria-selected',String(monthly));
  document.getElementById('path-tab-loyalty').setAttribute('aria-selected',String(!monthly));
 }
-function membershipAction(tier){if(tier==='FREE'){notify('You are viewing the FREE membership preview.');return}notify(tier+' membership is a preview. Subscription checkout will be enabled after pricing, terms and secure billing are configured.')}
+function membershipAction(tier){if(tier==='FREE'){notify('You are viewing the FREE membership preview.');return}if(tier==='PLUS'){notify('ZERO PLUS costs ₹199/month. Secure subscription checkout is not active yet, so you will not be charged.');return}notify('ZERO VIP pricing and secure subscription checkout are not available yet.')}
 function notify(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
 const GAME_DATA={
  'BGMI':{currency:'UC',fields:['Player ID'],hint:'Enter your in-game character ID.'},
