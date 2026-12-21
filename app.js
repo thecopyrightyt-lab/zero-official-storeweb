@@ -74,8 +74,39 @@ function sendChat(e){e.preventDefault();let input=document.getElementById('chatI
 function toggleZeroChat(force){const panel=document.getElementById('zeroChatPanel');const open=typeof force==='boolean'?force:!panel.classList.contains('open');panel.classList.toggle('open',open);document.body.classList.toggle('support-open',open);document.getElementById('zeroChatLaunch').setAttribute('aria-expanded',String(open));if(open)setTimeout(()=>document.getElementById('zeroChatInput').focus(),50)}
 function zeroAddMessage(text,who){const log=document.getElementById('zeroChatLog');const node=document.createElement('div');node.className='zero-chat-msg'+(who==='user'?' user':'');node.textContent=text;log.appendChild(node);log.scrollTop=log.scrollHeight}
 function zeroSupportReply(message){const q=message.toLowerCase();if(q.includes('order')||q.includes('status'))return 'To check an order, you will need your ZERO order ID and the account used at checkout. Order lookup is not connected yet, so please contact the store team with those details. Do not share passwords or OTPs.';if(q.includes('payment')||q.includes('refund'))return 'If money was deducted, keep your payment reference/UTR and do not pay again until the transaction is checked. Live payment verification and refunds are not connected in this preview.';if(q.includes('delay')||q.includes('top-up')||q.includes('topup')||q.includes('not received'))return 'Please keep your order ID and in-game Player ID ready. Never share your game password or OTP. Automatic supplier fulfilment is not connected yet, so the support team must verify the order.';if(q.includes('member')||q.includes('vip')||q.includes('plus')||q.includes('loyalty'))return 'ZERO Membership has FREE, PLUS and VIP tiers planned. Subscription billing and loyalty-point tracking are still in preview and are not active yet.';if(q.includes('hindi')||q.includes('नमस्ते'))return 'नमस्ते! ऑर्डर, पेमेंट या टॉप-अप की समस्या के लिए अपना ऑर्डर ID तैयार रखें। अपना पासवर्ड या OTP कभी साझा न करें। लाइव सपोर्ट अभी कनेक्ट नहीं है।';return 'Thanks for contacting ZERO! I can guide you on order status, payment issues, delayed top-ups and membership. This is an early support demo, not a live AI agent, and it cannot access customer orders yet.'}
-function sendZeroSupport(e){e.preventDefault();const input=document.getElementById('zeroChatInput');const value=input.value.trim();if(!value)return;zeroAddMessage(value,'user');input.value='';setTimeout(()=>zeroAddMessage(zeroSupportReply(value),'bot'),250)}
-function zeroQuick(topic){zeroAddMessage(topic,'user');setTimeout(()=>zeroAddMessage(zeroSupportReply(topic),'bot'),180)}
+async function askJarvis(message){
+ const value=String(message||'').trim();
+ if(!value)return;
+ zeroAddMessage(value,'user');
+ if(!zeroSupabase||!zeroAuthReady){
+  zeroAddMessage('Please sign in to your ZERO account to use live JARVIS.AI support. Never share your password or OTP.','bot');
+  return;
+ }
+ const input=document.getElementById('zeroChatInput');
+ const send=document.querySelector('.zero-chat-form button[type="submit"]');
+ if(send)send.disabled=true;
+ try{
+  const {data,error}=await zeroSupabase.functions.invoke('jarvis-ai',{body:{message:value}});
+  if(error)throw error;
+  if(typeof data?.reply!=='string'||!data.reply.trim())throw new Error('No assistant reply');
+  zeroAddMessage(data.reply,'bot');
+ }catch(err){
+  console.error('JARVIS.AI request failed:',err);
+  zeroAddMessage('JARVIS.AI is temporarily unavailable. Please try again shortly or contact ZERO support. Do not share passwords or OTPs.','bot');
+ }finally{
+  if(send)send.disabled=false;
+  if(input)input.focus();
+ }
+}
+function sendZeroSupport(e){
+ e.preventDefault();
+ const input=document.getElementById('zeroChatInput');
+ const value=input.value.trim();
+ if(!value)return;
+ input.value='';
+ void askJarvis(value);
+}
+function zeroQuick(topic){void askJarvis(topic)}
 
 // ZERO event delegation: no inline event handlers are required.
 document.addEventListener('click',function(event){
