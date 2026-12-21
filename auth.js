@@ -129,6 +129,7 @@ async function loadZeroMembership(user,loadToken){
     list.textContent='Could not load orders. Please try again later.';
   }
  }
+async function initZeroAuth(){
  if(!window.supabase?.createClient){setAuthMessage('Could not load the secure sign-in library. Refresh and try again.');return;}
  if(ZERO_SUPABASE_URL.includes('PASTE_')||ZERO_SUPABASE_ANON_KEY.includes('PASTE_')){setAuthMessage('Setup needed: add your Supabase Project URL and publishable/anon key in the code.');return;}
  try{zeroSupabase=window.supabase.createClient(ZERO_SUPABASE_URL,ZERO_SUPABASE_ANON_KEY);zeroAuthReady=true;
