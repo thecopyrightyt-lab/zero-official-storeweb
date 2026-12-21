@@ -250,7 +250,7 @@ async function loadZeroMembership(user,loadToken){
   console.error('ZERO Membership:',err);
  }
 }
- async function loadZeroOrders(user,loadToken){
+ async function loadZeroOrders(user,loadToken=zeroProfileLoadToken){
   const list=document.getElementById('orderHistoryList');
   if(!list)return;
 
