@@ -306,15 +306,15 @@ async function loadZeroMembership(user,loadToken){
  try{zeroSupabase=window.supabase.createClient(ZERO_SUPABASE_URL,ZERO_SUPABASE_ANON_KEY);zeroAuthReady=true;
   const {data:{session},error}=await zeroSupabase.auth.getSession();if(error)throw error;renderZeroUser(session?.user||null);
   zeroSupabase.auth.onAuthStateChange((_event,session)=>renderZeroUser(session?.user||null));
- }catch(err){setAuthMessage('Sign-in setup error: '+(err.message||'Please check Supabase settings.'));}
+ }catch(err){console.error('ZERO sign-in setup:',err);setAuthMessage('Sign-in setup could not be completed. Please refresh and try again.');}
 }
 async function googleSignIn(){
  if(!zeroAuthReady||!zeroSupabase){setAuthMessage('Add your Supabase Project URL and publishable/anon key first.');return;}
  setAuthMessage('Connecting to Google securely…');
- const {error}=await zeroSupabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin}});
- if(error)setAuthMessage('Google sign-in error: '+error.message);
+ try{const {error}=await zeroSupabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin}});if(error)throw error;}
+  catch(err){console.error('ZERO Google sign-in:',err);setAuthMessage('Google sign-in could not be started. Please try again.');}
 }
-async function googleSignOut(){if(!zeroSupabase)return;const {error}=await zeroSupabase.auth.signOut();if(error){setAuthMessage('Could not sign out: '+error.message);return;}renderZeroUser(null);setAuthMessage('You have signed out.');}
+async function googleSignOut(){if(!zeroSupabase)return;try{const {error}=await zeroSupabase.auth.signOut();if(error)throw error;renderZeroUser(null);setAuthMessage('You have signed out.');}catch(err){console.error('ZERO Google sign-out:',err);setAuthMessage('Could not sign out. Please try again.');}}
 function handleProfileClick(){go('me');if(!document.getElementById('googleLogoutButton')||document.getElementById('googleLogoutButton').style.display==='none'){setTimeout(()=>{const b=document.getElementById('googleLoginButton');if(b)b.focus();},100);}}
 window.googleSignIn=googleSignIn;window.googleSignOut=googleSignOut;window.handleProfileClick=handleProfileClick;
 document.addEventListener('DOMContentLoaded',initZeroAuth);
