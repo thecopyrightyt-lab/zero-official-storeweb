@@ -1,0 +1,1 @@
+drop index if exists public.game_profiles_user_game_uidx;
