@@ -46,7 +46,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
 @media(min-width:761px){main{padding-bottom:35px}.bottom-nav{position:static;width:min(680px,calc(100% - 36px));margin:20px auto 0;border:1px solid var(--line);border-radius:16px;padding:8px}.nav-btn{flex-direction:row;justify-content:center}.toast{bottom:25px}}
 
 .game-profile-editor{margin-top:16px;padding:15px;background:#0f0e15;border:1px solid var(--line);border-radius:13px}.game-profile-editor h4{font:700 15px 'Space Grotesk';margin:0 0 10px}.saved-game-profile{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12}.saved-game-profile:last-child{border-bottom:0}.saved-game-profile strong{display:block;font-size:12px}.saved-game-profile small{display:block;color:var(--muted);font-size:10px;overflow-wrap:anywhere}.profile-actions{display:flex;gap:6px;flex-shrink:0}.profile-actions button{border:1px solid var(--line);background:#211d2a;color:#eee;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:800}.profile-actions .delete{border-color:#704044;color:#ffb5b5}
-/* ZERO Membership dashboard — integrated */
+/* NAGA Membership dashboard — integrated */
 .membership-dashboard{display:grid;gap:16px}
 .member-hero{position:relative;overflow:hidden;padding:25px;border:1px solid #514466;border-radius:20px;background:radial-gradient(circle at 88% 10%,#a78bfa25,transparent 34%),linear-gradient(115deg,#211a31,#14131c 75%)}
 .member-hero:after{content:"Z";position:absolute;right:25px;top:50%;transform:translateY(-55%) rotate(-9deg);font:700 150px/1 'Space Grotesk';color:#c4adff0e;pointer-events:none}
@@ -214,7 +214,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
    <section class="panel"><h3>Earn through loyalty</h3><p class="muted">Earn 1 point per ₹100 on eligible completed orders. Tier-upgrade thresholds and reward redemption rules are not active yet.</p><div class="member-stats" style="grid-template-columns:1fr 1fr"><div class="member-stat"><small>POINTS BALANCE</small><strong id="memberPointsLower">0</strong></div><div class="member-stat"><small>SPEND PROGRESS</small><strong id="memberSpendLower">₹0</strong></div></div><div class="loyalty-track"><span></span></div><small class="muted">Points are recorded securely after eligible order completion; tier progress will appear once upgrade thresholds are published.</small></section>
    <section class="panel"><h3>Membership controls</h3><p id="memberControlText" class="muted">Loading your membership details...</p><div id="memberSecurityNote" class="security-note">Your membership information is securely linked to your account.</div><button class="small-btn" type="button" onclick="notify('Membership management will be enabled after secure account and billing setup.')">MANAGE MEMBERSHIP</button></section>
   </div>
-  <section class="panel loyalty-history-panel"><div class="section-head" style="margin:0"><div><h2>Recent loyalty activity</h2><p>Your latest points earned or adjusted by ZERO.</p></div><span class="tier-label">ACCOUNT HISTORY</span></div><div id="loyaltyHistoryList" class="loyalty-history-list" aria-live="polite">Sign in to view your loyalty activity.</div><small class="muted">Only entries linked to your signed-in account are shown. Points cannot be edited from this page.</small></section>
+  <section class="panel loyalty-history-panel"><div class="section-head" style="margin:0"><div><h2>Recent loyalty activity</h2><p>Your latest points earned or adjusted by NAGA.</p></div><span class="tier-label">ACCOUNT HISTORY</span></div><div id="loyaltyHistoryList" class="loyalty-history-list" aria-live="polite">Sign in to view your loyalty activity.</div><small class="muted">Only entries linked to your signed-in account are shown. Points cannot be edited from this page.</small></section>
   <div class="section-head"><div><h2>Built with trust</h2><p>Membership features will follow the same security standards as checkout.</p></div></div>
   <div class="security-grid">
    <div class="security-card"><div class="security-icon">⌑</div><strong>Secure account</strong><small>Protected sign-in and account-level membership access.</small></div>
@@ -459,7 +459,7 @@ const GAME_ART={
  'Roblox':['#262a31','#ffffff','R','ROBLOX']
 };
 function gameArtworkFallback(game){
- const a=GAME_ART[game]||['#292333','#d6ff76','Z','ZERO'];
+ const a=GAME_ART[game]||['#292333','#d6ff76','Z','NAGA'];
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="'+a[0]+'"/><stop offset="1" stop-color="#09090d"/></linearGradient></defs><rect width="320" height="220" rx="22" fill="url(#g)"/><circle cx="160" cy="100" r="67" fill="#08080d" fill-opacity=".35" stroke="'+a[1]+'" stroke-width="3"/><text x="160" y="126" text-anchor="middle" font-family="Arial" font-size="76" font-weight="900" fill="'+a[1]+'">'+a[2]+'</text><text x="160" y="190" text-anchor="middle" font-family="Arial" font-size="14" font-weight="800" letter-spacing="2" fill="#fff">'+a[3]+'</text></svg>';
  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
 }
