@@ -128,7 +128,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
 <article class="item game" data-category="pc" data-name="valorant"><div class="art a6"><b>VAL</b></div><h3>Valorant</h3><div class="muted">VP points</div><div class="item-foot"><span class="price">Packages</span><button class="small-btn" onclick="packageInfo('Valorant')">VIEW</button></div></article>
 <article class="item game" data-category="mobile" data-name="call of duty mobile"><div class="art a7"><b>CODM</b></div><h3>Call of Duty Mobile</h3><div class="muted">CP points</div><div class="item-foot"><span class="price">Packages</span><button class="small-btn" onclick="packageInfo('Call of Duty Mobile')">VIEW</button></div></article>
 <article class="item game" data-category="pc" data-name="roblox"><div class="art a8"><b>RBLX</b></div><h3>Roblox</h3><div class="muted">Robux</div><div class="item-foot"><span class="price">Packages</span><button class="small-btn" onclick="packageInfo('Roblox')">VIEW</button></div></article>
-<article class="item game" data-category="mobile" data-name="magic chess"><div class="art a5"><b>MAGIC</b></div><h3>Magic Chess</h3><div class="muted">Game category · catalogue pending</div><div class="item-foot"><span class="price">Coming soon</span><button class="small-btn" onclick="servicePreview('Magic Chess top-up')">VIEW</button></div></article>
+<article class="item game" data-category="mobile" data-name="magic chess gogo magic chess"><div class="art a5"><b>MAGIC</b></div><h3>Magic Chess GoGo</h3><div class="muted">Diamonds & special cards</div><div class="item-foot"><span class="price">Packages</span><button class="small-btn" onclick="packageInfo('Magic Chess GoGo')">VIEW</button></div></article>
 <article class="item game" data-category="mobile" data-name="double diamond pack"><div class="art a6"><b>2X</b></div><h3>Double Diamond Pack</h3><div class="muted">Promotional bundle · eligible games to be confirmed</div><div class="item-foot"><span class="price">Coming soon</span><button class="small-btn" onclick="servicePreview('Double Diamond Pack')">VIEW</button></div></article>
 <article class="item game" data-category="mobile" data-name="account sell"><div class="art a8"><b>SELL</b></div><h3>Account Sell</h3><div class="muted">Account marketplace review pending</div><div class="item-foot"><span class="price">Not active</span><button class="small-btn" onclick="servicePreview('Account Sell')">DETAILS</button></div></article>
 </div>
@@ -152,7 +152,7 @@ footer{text-align:center;color:#777284;font-size:10px;padding:15px 0 25px}
   <h4 id="gameProfileFormTitle">Add a game profile</h4>
   <label class="detail-label" for="gameProfileGame">Game</label>
   <select class="field" id="gameProfileGame" onchange="renderGameProfileFields()">
-   <option>BGMI</option><option>Free Fire</option><option>Mobile Legends</option><option>Genshin Impact</option><option>Honkai: Star Rail</option><option>Valorant</option><option>Call of Duty Mobile</option><option>Roblox</option>
+   <option>BGMI</option><option>Free Fire</option><option>Mobile Legends</option><option>Magic Chess GoGo</option><option>Genshin Impact</option><option>Honkai: Star Rail</option><option>Valorant</option><option>Call of Duty Mobile</option><option>Roblox</option>
   </select>
   <label class="detail-label" for="gameProfileNickname">In-game name (optional · not verified)</label>
   <input class="detail-input" id="gameProfileNickname" maxlength="80" placeholder="Your in-game name">
@@ -661,6 +661,7 @@ const GAME_DATA={
  'BGMI':{currency:'UC',fields:['Player ID'],hint:'Enter your in-game character ID.'},
  'Free Fire':{currency:'Diamonds',fields:['Player ID'],hint:'Enter your Free Fire player ID.'},
  'Mobile Legends':{currency:'Diamonds',fields:['User ID','Zone ID'],hint:'Enter both IDs exactly as shown in your game profile.'},
+ 'Magic Chess GoGo':{currency:'Diamonds',fields:['User ID','Zone ID'],hint:'Enter your Magic Chess GoGo User ID and Zone ID exactly as shown in your profile.'},
  'Genshin Impact':{currency:'Genesis Crystals',fields:['UID','Server'],hint:'Choose the correct server for your account.'},
  'Honkai: Star Rail':{currency:'Oneiric Shards',fields:['UID','Server'],hint:'Choose the correct server for your account.'},
  'Valorant':{currency:'VP',fields:['Riot ID','Region'],hint:'Availability and region restrictions must be confirmed before selling.'},
